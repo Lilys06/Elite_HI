@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Informatics — Elite HI</title>
+  <link rel="stylesheet" href="core.styles.css">
+  <style>
+
+    /* Challenge-section styles — page-specific for now.
+       Same classes as health_standards.html, plus textarea + rubric styles. */
+    .challenge {
+      background: #fff;
+      border-radius: var(--card-radius, 16px);
+      padding: 24px;
+      margin: 24px auto;
+      max-width: 720px;
+      box-shadow: 0 2px 8px rgba(15, 20, 28, 0.08);
+      color: #1c2430;
+    }
+    .challenge h2 { margin: 0 0 4px; }
+    .challenge-type {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5b6675;
+      margin: 0 0 12px;
+    }
+    .instructions { font-size: 0.95rem; margin: 0 0 16px; }
+    .scenario {
+      padding: 12px 0;
+      border-bottom: 1px solid #eef1f4;
+    }
+    .scenario p { margin: 0 0 8px; font-size: 0.95rem; }
+    .scenario textarea {
+      width: 100%;
+      min-height: 72px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #c9d1d9;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .rubric {
+      background: #f6f8fa;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+    }
+    .rubric h3 { margin: 0 0 8px; font-size: 0.95rem; }
+    .rubric table { width: 100%; border-collapse: collapse; }
+    .rubric th, .rubric td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid #e3e8ee;
+      vertical-align: top;
+    }
+    .rubric th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .self-assess-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eef1f4;
+    }
+    .self-assess-row select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #c9d1d9;
+      font-size: 0.9rem;
+      min-width: 120px;
+    }
+    .alert-scenario {
+      padding: 12px 0;
+      border-bottom: 1px solid #eef1f4;
+    }
+    .alert-scenario p { margin: 0 0 8px; font-size: 0.95rem; }
+    .alert-scenario select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #c9d1d9;
+      font-size: 0.9rem;
+      min-width: 180px;
+    }
+    .alert-scenario.correct select { border-color: #2e7d6f; background: #eef7f4; }
+    .alert-scenario.incorrect select { border-color: #b3564d; background: #faf0ef; }
+    .submit-btn {
+      margin-top: 16px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 999px;
+      background: var(--progress-color, #2e7d6f);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result { margin-top: 12px; font-weight: 600; }
+    .review-note {
+      font-size: 0.85rem;
+      color: #5b6675;
+      margin: 8px 0 0;
+    }
+    .progress-area { max-width: 720px; margin: 8px auto 40px; padding: 0 24px; }
+  </style>
+</head>
+<body>
+  <a href="core.html">← Back to Core</a> 
+  
+
+  <!-- Hero, same card pattern as health_standards.html -->
+  <div class="comp-card">
+    <img class="card-bg" src="second one.jpg" alt="">
+    <div class="card-overlay"></div>
+    <div class="card-content">
+      <span class="card-tier">Core</span>
+      <h1 class="card-title">Clinical Informatics</h1>
+      <p class="card-tagline">Understanding healthcare data and systems.</p>
+    </div>
+  </div>
+
+  <!-- ============ CHALLENGE 1: EHR WORKFLOW-OPTIMIZATION SET (rubric-scored) ============ -->
+  <section class="challenge" id="challenge-workflow">
+    <h2>Challenge 1 — EHR Workflow-Optimization Set</h2>
+    <p class="challenge-type">Rubric-scored · instructor-reviewed in the full program</p>
+    <p class="instructions">
+      For each workflow below: identify the bottleneck, propose a realistic fix, and name the
+      informatics principle at work. Write your analysis in each box.
+    </p>
+
+    <div class="scenario">
+      <p><strong>Scenario 1.</strong> Nurses at a 40-bed unit write vitals on a paper flow sheet at the bedside, then re-key everything into the EHR at the nursing station every 4 hours. Transcription errors show up in about 1 in 20 entries, and vitals are often charted 30+ minutes late.</p>
+      <textarea placeholder="Bottleneck → fix → informatics principle…"></textarea>
+    </div>
+
+    <div class="scenario">
+      <p><strong>Scenario 2.</strong> Discharge instructions are printed and handed to patients, but the same document is never sent to the patient portal. Patients call the clinic within a week asking what they were supposed to do after leaving.</p>
+      <textarea placeholder="Bottleneck → fix → informatics principle…"></textarea>
+    </div>
+
+    <div class="scenario">
+      <p><strong>Scenario 3.</strong> Front-desk staff book follow-up appointments on a paper calendar, then re-enter them into the scheduling system at the end of each day. Double-bookings happen a few times a week, and no one knows until both patients show up.</p>
+      <textarea placeholder="Bottleneck → fix → informatics principle…"></textarea>
+    </div>
+
+    <!-- Rubric display: the 3 criteria from the shared Week 2 rubric -->
+    <div class="rubric">
+      <h3>How this is scored (6 points)</h3>
+      <table>
+        <tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr>
+        <tr><td>Accuracy of the analysis</td><td>Misidentifies the problem</td><td>Finds the problem but misses the root cause</td><td>Names the problem and its root cause correctly</td></tr>
+        <tr><td>Feasibility of the fix</td><td>Fix doesn't address the problem</td><td>Plausible but vague</td><td>Concrete, realistic, tied to the actual workflow</td></tr>
+        <tr><td>Clarity of the write-up</td><td>Hard to follow</td><td>Understandable but disorganized</td><td>Clear and organized</td></tr>
+      </table>
+    </div>
+
+    <!-- Self-assessment: the prototype stand-in for instructor review.
+         In the full program a faculty advisor scores these against the rubric. -->
+    <p class="instructions"><strong>Self-assess</strong> your three answers against the rubric (the prototype stand-in for instructor review):</p>
+    <div class="self-assess-row"><span>Accuracy of the analysis</span><select class="rubric-select" data-key="r1"><option value="">— 0 / 1 / 2 —</option><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></div>
+    <div class="self-assess-row"><span>Feasibility of the fix</span><select class="rubric-select" data-key="r2"><option value="">— 0 / 1 / 2 —</option><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></div>
+    <div class="self-assess-row"><span>Clarity of the write-up</span><select class="rubric-select" data-key="r3"><option value="">— 0 / 1 / 2 —</option><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></div>
+
+    <button class="submit-btn" onclick="gradeWorkflow()">Submit</button>
+    <p class="result" id="workflow-result"></p>
+    <p class="review-note">In the full Elite HI program, a faculty advisor reviews these against the rubric — the self-assessment is the prototype's placeholder for that step.</p>
+  </section>
+
+  <!-- ============ CHALLENGE 2: ALERT-DECISION SCENARIOS (auto-graded) ============ -->
+  <section class="challenge" id="challenge-alerts">
+    <h2>Challenge 2 — Alert-Decision Scenarios</h2>
+    <p class="challenge-type">Auto-graded · partial credit</p>
+    <p class="instructions">
+      You're the clinical decision support system. For each scenario, decide what the alert
+      system should do: <strong>fire</strong> the alert, <strong>suppress</strong> it,
+      allow an <strong>override</strong>, or <strong>escalate</strong>.
+    </p>
+
+    <div class="alert-scenario"><p>1. A patient's active med list shows warfarin 5 mg daily <em>and</em> apixaban 2.5 mg twice daily, both prescribed within the past week.</p><select class="alert-select" data-key="a1"></select></div>
+    <div class="alert-scenario"><p>2. The allergy field lists penicillin (anaphylaxis). A new order is entered for amoxicillin 500 mg.</p><select class="alert-select" data-key="a2"></select></div>
+    <div class="alert-scenario"><p>3. An interaction alert fires for metoprolol + verapamil. The physician documents the patient has been stable on both for two years with regular monitoring.</p><select class="alert-select" data-key="a3"></select></div>
+    <div class="alert-scenario"><p>4. A lab result arrives: potassium 6.8 mmol/L (critical high; normal 3.5–5.1). The result sits unacknowledged in the queue.</p><select class="alert-select" data-key="a4"></select></div>
+    <div class="alert-scenario"><p>5. CT chest with contrast is ordered twice, 20 minutes apart, by the same provider for the same indication.</p><select class="alert-select" data-key="a5"></select></div>
+    <div class="alert-scenario"><p>6. Every chart open triggers an interaction alert for a warfarin + tramadol combination the pharmacy committee already reviewed, approved, and documented with a monitoring protocol.</p><select class="alert-select" data-key="a6"></select></div>
+    <div class="alert-scenario"><p>7. An order for lisinopril appears on the chart of a patient with no hypertension or related diagnosis anywhere in the record.</p><select class="alert-select" data-key="a7"></select></div>
+    <div class="alert-scenario"><p>8. An NSAID alert fires for an 84-year-old with CKD. The physician documents a short 3-day course with a renal function recheck scheduled.</p><select class="alert-select" data-key="a8"></select></div>
+    <div class="alert-scenario"><p>9. A second CBC order appears — but it's an add-on differential requested by the pathologist on the same specimen, not a duplicate draw.</p><select class="alert-select" data-key="a9"></select></div>
+
+    <button class="submit-btn" onclick="gradeAlerts()">Submit</button>
+    <p class="result" id="alerts-result"></p>
+  </section>
+
+  <!-- Progress area — static 0% for now; Python's compute_progress() drives this later -->
+  <div class="progress-area">
+    <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+    <span class="progress-label">Progress: 0%</span>
+  </div>
+
+  <script>
+    // ================================================================
+    // Client-side grading — the PROTOTYPE stand-in for the real thing.
+    // Same answer-key pattern as health_standards.html; real scoring
+    // lives in Python (score_auto_graded / score_rubric).
+    // ================================================================
+
+    const ALERT_ACTIONS = ["Fire", "Suppress", "Override allowed", "Escalate"];
+    document.querySelectorAll(".alert-select").forEach(sel => {
+      sel.innerHTML = '<option value="">— choose —</option>' +
+        ALERT_ACTIONS.map(a => `<option value="${a}">${a}</option>`).join("");
+    });
+
+    // Answer keys — edit these to change the grading, no other code needs touching
+    const ALERT_KEY = {
+      a1: "Fire",             // duplicate anticoagulation — serious interaction, must fire
+      a2: "Fire",             // documented anaphylaxis allergy — hard stop
+      a3: "Override allowed", // stable, monitored combo — clinician judgment wins
+      a4: "Escalate",         // critical unacknowledged value — needs immediate routing
+      a5: "Fire",             // true duplicate order
+      a6: "Suppress",         // already reviewed and approved — alert fatigue risk
+      a7: "Escalate",         // possible wrong-chart entry — safety issue beyond a routine alert
+      a8: "Override allowed", // documented short course with recheck — reasonable exception
+      a9: "Suppress"          // add-on test, not a duplicate — alert would be wrong
+    };
+
+    // Same pattern as score_auto_graded(): count matches / total
+    function gradeRowSet(selectClass, answerKey, resultId) {
+      let correct = 0;
+      const total = Object.keys(answerKey).length;
+      document.querySelectorAll(selectClass).forEach(sel => {
+        const row = sel.closest(".alert-scenario, .self-assess-row");
+        const ok = sel.value === answerKey[sel.dataset.key];
+        if (row && row.classList.contains("alert-scenario")) {
+          row.classList.toggle("correct", ok);
+          row.classList.toggle("incorrect", !ok && sel.value !== "");
+        }
+        if (ok) correct++;
+      });
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById(resultId).textContent =
+        `${correct} / ${total} correct — ${pct}%`;
+    }
+
+    function gradeAlerts() { gradeRowSet(".alert-select", ALERT_KEY, "alerts-result"); }
+
+    // Self-assessment: sums the three 0/1/2 picks out of 6 — the prototype
+    // stand-in for score_rubric(criteria_scores), which lives in Python.
+    function gradeWorkflow() {
+      let sum = 0;
+      let answered = true;
+      document.querySelectorAll(".rubric-select").forEach(sel => {
+        if (sel.value === "") answered = false;
+        else sum += parseInt(sel.value, 10);
+      });
+      const el = document.getElementById("workflow-result");
+      el.textContent = answered
+        ? `Self-assessed: ${sum} / 6 — check your write-ups against the rubric descriptions.`
+        : "Pick a 0 / 1 / 2 for all three criteria to self-assess.";
+    }
+  </script>
+</body>
+</html>
+

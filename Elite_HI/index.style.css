@@ -1,0 +1,71 @@
+:root {
+  --progress-color: #2e7d6f;
+  --ink: #1c2430;
+  --muted: #5b6675;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f6f8fa;
+}
+
+header {
+  text-align: center;
+  padding: 48px 16px 8px;
+}
+
+header h1 {
+  font-size: 2.6rem;
+  letter-spacing: 0.02em;
+  margin: 0 0 8px;
+}
+
+header a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+header a:hover { text-decoration: underline; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  margin: 32px auto 64px;
+  padding: 0 16px;
+}
+
+.tier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(15, 20, 28, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tier-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 20, 28, 0.12);
+}
+
+.tier-name {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.tier-action {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}

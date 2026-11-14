@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Standards & Vocabulary — Elite HI</title>
+  <link rel="stylesheet" href="core.styles.css">
+</head>
+<body>
+  <a href="core.html">← Back to Core</a>
+
+    <!-- same card pattern as clinical_informatics.html -->
+  <div class="comp-card">
+    <img class="card-bg" src="code-library.jpg" alt="">
+    <div class="card-overlay"></div>
+    <div class="card-content">
+      <span class="card-tier">Core</span>
+      <h1 class="card-title">Health Standards & Vocabulary</h1>
+      <p class="card-tagline">The standards stack every HI student needs.</p>
+    </div>
+  </div>
+
+    <!-- ============ CHALLENGE 1: TERMINOLOGY MATCHING (auto-graded) ============ -->
+  <section class="challenge" id="challenge-terminology">
+    <h2>Challenge 1 — Terminology Matching</h2>
+    <p class="challenge-type">Auto-graded · partial credit</p>
+    <p class="instructions">
+      Match each term to the code system it belongs to. Pick the best answer for all ten —
+      you get credit for each one you get right.
+    </p>
+
+        <div class="match-row"><span class="term">E11.9 — Type 2 diabetes mellitus</span><select class="match-select" data-key="t1"></select></div>
+    <div class="match-row"><span class="term">Myocardial infarction (disorder)</span><select class="match-select" data-key="t2"></select></div>
+    <div class="match-row"><span class="term">Serum potassium lab result (2823-3)</span><select class="match-select" data-key="t3"></select></div>
+    <div class="match-row"><span class="term">Chest X-ray image</span><select class="match-select" data-key="t4"></select></div>
+    <div class="match-row"><span class="term">837 claim transaction</span><select class="match-select" data-key="t5"></select></div>
+    <div class="match-row"><span class="term">Lisinopril (drug ingredient)</span><select class="match-select" data-key="t6"></select></div>
+    <div class="match-row"><span class="term">99213 — established patient office visit</span><select class="match-select" data-key="t7"></select></div>
+    <div class="match-row"><span class="term">Drug package identifier (e.g., 00409-3613-01)</span><select class="match-select" data-key="t8"></select></div>
+    <div class="match-row"><span class="term">J3420 — injection code (Level II)</span><select class="match-select" data-key="t9"></select></div>
+    <div class="match-row"><span class="term">0DJ08zz — 7-character inpatient procedure code</span><select class="match-select" data-key="t10"></select></div>
+
+        <button class="submit-btn" onclick="gradeTerminology()">Submit</button>
+    <p class="result" id="terminology-result"></p>
+  </section>
+
+  <!-- ============ CHALLENGE 2: INTERPRET A MESSAGE (auto-graded) ============ -->
+  <section class="challenge" id="challenge-message">
+    <h2>Challenge 2 — Interpret a Message</h2>
+    <p class="challenge-type">Auto-graded · partial credit</p>
+    <p class="instructions">
+      Below is a real-style HL7 v2 lab result message. Read it carefully, then answer the
+      questions underneath.
+    </p>
+
+<pre class="hl7">MSH|^~\&|LAB|GMUHOSP|EHR|GMUHOSP|202611141015||ORU^R01|MSG00001|P|2.5.1
+PID|1||MRN001234^^^GMU&MR||LOPEZ^MARIA||19780412|F
+OBR|1||LAB2026-001|CHM^CHEMISTRY^L|202611130900
+OBX|1|NM|2823-3^Potassium^LOINC||4.2|mmol/L|3.5-5.1|N|||F</pre>
+
+    <div class="question-row"><span>Which PID field holds the patient identifier (MRN)?</span><select class="msg-select" data-key="m1"></select></div>
+    <div class="question-row"><span>Which segment holds the observation/result?</span><select class="msg-select" data-key="m2"></select></div>
+    <div class="question-row"><span>What unit is the potassium result reported in?</span><select class="msg-select" data-key="m3"></select></div>
+    <div class="question-row"><span>What is the patient's last name?</span><select class="msg-select" data-key="m4"></select></div>
+    <div class="question-row"><span>What message type is this?</span><select class="msg-select" data-key="m5"></select></div>
+
+    <button class="submit-btn" onclick="gradeMessage()">Submit</button>
+    <p class="result" id="message-result"></p>
+  </section>
+
+  <!-- Progress area — static 0% for now; Python's compute_progress() drives this later -->
+  <div class="progress-area">
+    <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+    <span class="progress-label">Progress: 0%</span>
+  </div>
+
+  <script>
+    // ================================================================
+    // Client-side grading — the PROTOTYPE stand-in for the real thing.
+    // Per the Build Plan, actual scoring lives in Python's
+    // score_auto_graded(submission, answer_key); this JS mirrors the
+    // same answer-key pattern so the swap later is trivial.
+    // ================================================================
+
+    // Populate every dropdown from one list, so adding options = editing one array
+    const CODE_SYSTEMS = ["ICD-10-CM", "ICD-10-PCS", "SNOMED CT", "LOINC",
+                          "DICOM", "X12", "RxNorm", "NDC", "CPT", "HCPCS"];
+
+    document.querySelectorAll(".match-select").forEach(sel => {
+      sel.innerHTML = '<option value="">— choose —</option>' +
+        CODE_SYSTEMS.map(s => `<option value="${s}">${s}</option>`).join("");
+    });
+
+    const MSG_OPTIONS = {
+      "m1": ["PID-1", "PID-2", "PID-3", "PID-5", "MSH-9"],
+      "m2": ["MSH", "PID", "OBR", "OBX"],
+      "m3": ["mg/dL", "mmol/L", "%", "mEq/L"],
+      "m4": ["MARIA", "LOPEZ", "19780412", "MRN001234"],
+      "m5": ["ORU^R01", "ADT^A01", "ORM^O01", "MDM^T02"]
+    };
+    document.querySelectorAll(".msg-select").forEach(sel => {
+      const opts = MSG_OPTIONS[sel.dataset.key] || [];
+      sel.innerHTML = '<option value="">— choose —</option>' +
+        opts.map(o => `<option value="${o}">${o}</option>`).join("");
+    });
+
+    // Answer keys — edit these to change the grading, no other code needs touching
+    const TERMINOLOGY_KEY = {
+      t1: "ICD-10-CM",   // diagnosis codes
+      t2: "SNOMED CT",   // clinical concepts
+      t3: "LOINC",       // lab observations
+      t4: "DICOM",       // medical imaging
+      t5: "X12",         // HIPAA transactions
+      t6: "RxNorm",      // medications
+      t7: "CPT",         // procedures/services
+      t8: "NDC",         // drug packages
+      t9: "HCPCS",       // Level II codes
+      t10: "ICD-10-PCS"  // inpatient procedures
+    };
+
+    const MESSAGE_KEY = {
+      m1: "PID-3",     // Patient Identifier List
+      m2: "OBX",       // Observation/Result segment
+      m3: "mmol/L",    // OBX-6 units
+      m4: "LOPEZ",     // PID-5 family name
+      m5: "ORU^R01"    // MSH-9 message type
+    };
+
+    // Same pattern as score_auto_graded(): count matches / total
+    function gradeRowSet(selectClass, answerKey, resultId) {
+      let correct = 0;
+      const total = Object.keys(answerKey).length;
+      document.querySelectorAll(selectClass).forEach(sel => {
+        const row = sel.closest(".match-row, .question-row");
+        const ok = sel.value === answerKey[sel.dataset.key];
+        row.classList.toggle("correct", ok);
+        row.classList.toggle("incorrect", !ok && sel.value !== "");
+        if (ok) correct++;
+      });
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById(resultId).textContent =
+        `${correct} / ${total} correct — ${pct}%`;
+    }
+
+    function gradeTerminology() { gradeRowSet(".match-select", TERMINOLOGY_KEY, "terminology-result"); }
+    function gradeMessage()     { gradeRowSet(".msg-select",   MESSAGE_KEY,     "message-result"); }
+  </script>
+</body>
+</html>
+
+
