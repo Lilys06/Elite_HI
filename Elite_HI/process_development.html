@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Development — Elite HI</title>
+  <!-- Global card styles + this page's own styles -->
+  <link rel="stylesheet" href="applied.styles.css">
+  <link rel="stylesheet" href="process_development.css">
+</head>
+<body>
+  <a href="applied.html" class="back-link">← Back to Applied</a>
+
+  <!-- Hero card: same anatomy as every Elite HI card -->
+  <section class="pd-hero">
+    <div class="tier-label">Applied</div>
+    <h1>Process Development</h1>
+    <p class="tagline">PDSA cycles, Lean, Six Sigma.</p>
+  </section>
+
+  <!-- Progress bar: wired to progress.js like every other page -->
+  <div class="progress-track" id="pd-progress">
+    <div class="progress-fill" id="pd-progress-fill"></div>
+  </div>
+  <span class="progress-label" id="pd-progress-label">Progress: 0%</span>
+
+  <main>
+    <!-- ==========================================================
+         CHALLENGE 1 — Improvement Concepts & Waste Identification
+         (auto-graded)
+         Python note: this whole challenge is one DB row
+         (process_development_0), scored with score_auto_graded().
+         Part A and Part B both feed the answer keys below.
+         ========================================================== -->
+         
+    <section class="challenge" id="challenge1">
+      <span class="challenge-type">Challenge 1 · Auto-graded</span>
+      <h2>Improvement Concepts &amp; Waste Identification</h2>
+      <p class="instructions">
+        Two parts: first match the improvement concept to its definition,
+        then read each clinic vignette and name the Lean waste it shows.
+      </p>
+
+      <h3>Part A — Improvement concepts</h3>
+
+      <div class="concept-row">
+        <label>1. The "Plan" stage of PDSA means…</label>
+        <select id="pd-1">
+          <option value="">— choose —</option>
+          <option>Design the change and predict what will happen</option>
+          <option>Carry out the test on a small scale</option>
+          <option>Compare the data to the prediction</option>
+          <option>Adopt, adapt, or abandon the change</option>
+        </select>
+      </div>
+      <div class="concept-row">
+        <label>2. The "Do" stage of PDSA means…</label>
+        <select id="pd-2">
+          <option value="">— choose —</option>
+          <option>Design the change and predict what will happen</option>
+          <option>Carry out the test on a small scale</option>
+          <option>Compare the data to the prediction</option>
+          <option>Adopt, adapt, or abandon the change</option>
+        </select>
+      </div>
+      <div class="concept-row">
+        <label>3. The "Study" stage of PDSA means…</label>
+        <select id="pd-3">
+          <option value="">— choose —</option>
+          <option>Design the change and predict what will happen</option>
+          <option>Carry out the test on a small scale</option>
+          <option>Compare the data to the prediction</option>
+          <option>Adopt, adapt, or abandon the change</option>
+        </select>
+      </div>
+      <div class="concept-row">
+        <label>4. The "Act" stage of PDSA means…</label>
+        <select id="pd-4">
+          <option value="">— choose —</option>
+          <option>Design the change and predict what will happen</option>
+          <option>Carry out the test on a small scale</option>
+          <option>Compare the data to the prediction</option>
+          <option>Adopt, adapt, or abandon the change</option>
+        </select>
+      </div>
+      <div class="concept-row">
+        <label>5. Lean's project goal is to…</label>
+        <select id="pd-5">
+          <option value="">— choose —</option>
+          <option>Eliminate waste and inefficiency</option>
+          <option>Reduce performance variability</option>
+          <option>Standardize quality through ISO certification</option>
+          <option>Replace PDSA cycles with DMAIC</option>
+        </select>
+      </div>
+      <div class="concept-row">
+        <label>6. Six Sigma's project goal is to…</label>
+        <select id="pd-6">
+          <option value="">— choose —</option>
+          <option>Eliminate waste and inefficiency</option>
+          <option>Reduce performance variability</option>
+          <option>Standardize quality through ISO certification</option>
+          <option>Replace PDSA cycles with DMAIC</option>
+        </select>
+      </div>
+      <div class="concept-row">
+        <label>7. DMAIC stands for…</label>
+        <select id="pd-7">
+          <option value="">— choose —</option>
+          <option>Define, Measure, Analyze, Improve, Control</option>
+          <option>Design, Manage, Assess, Implement, Check</option>
+          <option>Define, Model, Apply, Integrate, Confirm</option>
+          <option>Do, Measure, Act, Improve, Complete</option>
+        </select>
+      </div>
+      <div class="concept-row">
+        <label>8. An aim statement has to contain…</label>
+        <select id="pd-8">
+          <option value="">— choose —</option>
+          <option>What will improve, for whom, by how much, by when</option>
+          <option>Only the name of the process being improved</option>
+          <option>The budget and staffing plan</option>
+          <option>A list of every team member's duties</option>
+        </select>
+      </div>
+
+      <h3>Part B — Name the waste</h3>
+      <p class="instructions">Each vignette shows one of the 8 Lean wastes: Movement, Waiting, Overprocessing, Defects, Inventories, Transportation, Design, Overproduction.</p>
+
+      <div class="scenario">
+        <p>"Nurses spend 20 minutes each morning re-folding towels that already arrive folded."</p>
+        <select id="waste-1">
+          <option value="">— choose the waste —</option>
+          <option>Movement</option>
+          <option>Waiting</option>
+          <option>Overprocessing</option>
+          <option>Defects</option>
+          <option>Inventories</option>
+          <option>Transportation</option>
+          <option>Design</option>
+          <option>Overproduction</option>
+        </select>
+      </div>
+      <div class="scenario">
+        <p>"The pharmacy processes 400+ returned medications a day because orders changed after discharge."</p>
+        <select id="waste-2">
+          <option value="">— choose the waste —</option>
+          <option>Movement</option>
+          <option>Waiting</option>
+          <option>Overprocessing</option>
+          <option>Defects</option>
+          <option>Inventories</option>
+          <option>Transportation</option>
+          <option>Design</option>
+          <option>Overproduction</option>
+        </select>
+      </div>
+      <div class="scenario">
+        <p>"Staff walk to three rooms looking for the shared BP cuff."</p>
+        <select id="waste-3">
+          <option value="">— choose the waste —</option>
+          <option>Movement</option>
+          <option>Waiting</option>
+          <option>Overprocessing</option>
+          <option>Defects</option>
+          <option>Inventories</option>
+          <option>Transportation</option>
+          <option>Design</option>
+          <option>Overproduction</option>
+        </select>
+      </div>
+      <div class="scenario">
+        <p>"Lab results finished an hour ago but patients wait because nobody checks the queue."</p>
+        <select id="waste-4">
+          <option value="">— choose the waste —</option>
+          <option>Movement</option>
+          <option>Waiting</option>
+          <option>Overprocessing</option>
+          <option>Defects</option>
+          <option>Inventories</option>
+          <option>Transportation</option>
+          <option>Design</option>
+          <option>Overproduction</option>
+        </select>
+      </div>
+      <div class="scenario">
+        <p>"A nurse spends most of her shift on data entry a clerk could do."</p>
+        <select id="waste-5">
+          <option value="">— choose the waste —</option>
+          <option>Movement</option>
+          <option>Waiting</option>
+          <option>Overprocessing</option>
+          <option>Defects</option>
+          <option>Inventories</option>
+          <option>Transportation</option>
+          <option>Design</option>
+          <option>Overproduction</option>
+        </select>
+      </div>
+      <div class="scenario">
+        <p>"Defective patient wristbands cause reprints and re-labeling at registration."</p>
+        <select id="waste-6">
+          <option value="">— choose the waste —</option>
+          <option>Movement</option>
+          <option>Waiting</option>
+          <option>Overprocessing</option>
+          <option>Defects</option>
+          <option>Inventories</option>
+          <option>Transportation</option>
+          <option>Design</option>
+          <option>Overproduction</option>
+        </select>
+      </div>
+
+      <button class="grade-btn" onclick="gradeChallenge1()">Check answers</button>
+      <div class="result" id="result1"></div>
+    </section>
+
+    <!-- ==========================================================
+         CHALLENGE 2 — PDSA Cycle + Quality Tools (rubric-scored)
+         Python note: this challenge is DB row process_development_1,
+         scored with score_rubric(). No client-side auto-grading here.
+         ========================================================== -->
+    <section class="challenge" id="challenge2">
+      <span class="challenge-type">Challenge 2 · Rubric-scored</span>
+      <h2>PDSA Cycle + Quality Tools</h2>
+
+      <div class="scenario-box">
+        <h3>The scenario: MVH referral tracking</h3>
+        <p>
+          Mason Valley Health Center (MVH) runs an outpatient referral pipeline:
+          PCPs send referrals to specialists through a manual process. Right now
+          the average referral takes <strong>34.6 days</strong> to close, and only
+          <strong>61.8%</strong> of referrals close within 30 days. The change
+          being tested: an automated referral-tracking dashboard so staff can see
+          every open referral, its age, and its status in one place.
+        </p>
+      </div>
+
+      <h3>Mini 1 — One full PDSA cycle</h3>
+      <p>Write one complete PDSA cycle on the MVH referral tracking process:</p>
+      <ul>
+        <li><strong>Aim statement</strong> — what will improve, for whom, by how much, by when</li>
+        <li><strong>Plan</strong> — the change to test and your prediction</li>
+        <li><strong>Do</strong> — how you run the small-scale test</li>
+        <li><strong>Study</strong> — what data you compare, against what baseline</li>
+        <li><strong>Act</strong> — adopt / adapt / abandon, with your reasoning</li>
+      </ul>
+      <textarea class="sql-answer" id="pdsa-answer" placeholder="Aim: By [date], referrals at MVH will close within [X] days for [Y]% of patients…"></textarea>
+
+      <div class="rubric">
+        <h3>Mini 1 rubric (0–2 each)</h3>
+        <ul>
+          <li>Aim statement with a measure and timeframe — 0/1/2</li>
+          <li>Plan states the change and a prediction — 0/1/2</li>
+          <li>Do describes a small-scale test — 0/1/2</li>
+          <li>Study names the data and the baseline — 0/1/2</li>
+          <li>Act makes an adopt/adapt/abandon call with reasoning — 0/1/2</li>
+        </ul>
+      </div>
+
+      <h3>Mini 2 — Pick the quality tool</h3>
+      <p>For each HIM department problem, pick the right quality tool and justify your pick in the box below it.</p>
+
+      <div class="scenario">
+        <p>1. You need to identify all possible reasons for a spike in complaints about the HIM department.</p>
+        <select id="tool-1">
+          <option value="">— choose the tool —</option>
+          <option>Fishbone (Cause &amp; Effect) Diagram</option>
+          <option>Check Sheet</option>
+          <option>Run Chart</option>
+          <option>Pareto Chart</option>
+          <option>Flow Chart</option>
+          <option>Planning Matrix</option>
+          <option>Control Chart</option>
+        </select>
+        <textarea class="sql-answer" id="why-1" placeholder="Why this tool…"></textarea>
+      </div>
+      <div class="scenario">
+        <p>2. You need to gather data to confirm the reasons behind the complaints.</p>
+        <select id="tool-2">
+          <option value="">— choose the tool —</option>
+          <option>Fishbone (Cause &amp; Effect) Diagram</option>
+          <option>Check Sheet</option>
+          <option>Run Chart</option>
+          <option>Pareto Chart</option>
+          <option>Flow Chart</option>
+          <option>Planning Matrix</option>
+          <option>Control Chart</option>
+        </select>
+        <textarea class="sql-answer" id="why-2" placeholder="Why this tool…"></textarea>
+      </div>
+      <div class="scenario">
+        <p>3. You suspect complaints are higher on certain days of the week and want to see the pattern over time.</p>
+        <select id="tool-3">
+          <option value="">— choose the tool —</option>
+          <option>Fishbone (Cause &amp; Effect) Diagram</option>
+          <option>Check Sheet</option>
+          <option>Run Chart</option>
+          <option>Pareto Chart</option>
+          <option>Flow Chart</option>
+          <option>Planning Matrix</option>
+          <option>Control Chart</option>
+        </select>
+        <textarea class="sql-answer" id="why-3" placeholder="Why this tool…"></textarea>
+      </div>
+      <div class="scenario">
+        <p>4. The staff has identified many causes for the complaints and needs to prioritize them.</p>
+        <select id="tool-4">
+          <option value="">— choose the tool —</option>
+          <option>Fishbone (Cause &amp; Effect) Diagram</option>
+          <option>Check Sheet</option>
+          <option>Run Chart</option>
+          <option>Pareto Chart</option>
+          <option>Flow Chart</option>
+          <option>Planning Matrix</option>
+          <option>Control Chart</option>
+        </select>
+        <textarea class="sql-answer" id="why-4" placeholder="Why this tool…"></textarea>
+      </div>
+      <div class="scenario">
+        <p>5. You want to define the current process for retrieving patient records.</p>
+        <select id="tool-5">
+          <option value="">— choose the tool —</option>
+          <option>Fishbone (Cause &amp; Effect) Diagram</option>
+          <option>Check Sheet</option>
+          <option>Run Chart</option>
+          <option>Pareto Chart</option>
+          <option>Flow Chart</option>
+          <option>Planning Matrix</option>
+          <option>Control Chart</option>
+        </select>
+        <textarea class="sql-answer" id="why-5" placeholder="Why this tool…"></textarea>
+      </div>
+      <div class="scenario">
+        <p>6. After redesigning the record retrieval process, you want to monitor whether complaints actually decrease.</p>
+        <select id="tool-6">
+          <option value="">— choose the tool —</option>
+          <option>Fishbone (Cause &amp; Effect) Diagram</option>
+          <option>Check Sheet</option>
+          <option>Run Chart</option>
+          <option>Pareto Chart</option>
+          <option>Flow Chart</option>
+          <option>Planning Matrix</option>
+          <option>Control Chart</option>
+        </select>
+        <textarea class="sql-answer" id="why-6" placeholder="Why this tool…"></textarea>
+      </div>
+
+      <div class="rubric">
+        <h3>Mini 2 rubric (0–2 each)</h3>
+        <ul>
+          <li>Correct tool for each scenario — 0/1/2</li>
+          <li>Justification names what the tool does — 0/1/2</li>
+          <li>Justification ties the tool to the problem — 0/1/2</li>
+        </ul>
+      </div>
+
+      <p class="type-note">These two are instructor-reviewed against the rubric. No auto-grading here. Python side: score_rubric for Challenge 2.</p>
+    </section>
+  </main>
+
+  <script>
+    // ============ Grading (client-side stand-in for Python score_auto_graded) ============
+
+    // Part A: improvement concepts, matched to definitions
+    const CONCEPTS_KEY = {
+      "pd-1": "Design the change and predict what will happen",
+      "pd-2": "Carry out the test on a small scale",
+      "pd-3": "Compare the data to the prediction",
+      "pd-4": "Adopt, adapt, or abandon the change",
+      "pd-5": "Eliminate waste and inefficiency",
+      "pd-6": "Reduce performance variability",
+      "pd-7": "Define, Measure, Analyze, Improve, Control",
+      "pd-8": "What will improve, for whom, by how much, by when",
+    };
+
+    // Part B: the 8 Lean wastes from her slides, with accepted alternatives
+    const WASTE_KEY = {
+      "waste-1": ["overprocessing"],
+      "waste-2": ["overproduction"],
+      "waste-3": ["movement", "motion", "transportation"],
+      "waste-4": ["waiting"],
+      "waste-5": ["design", "non-utilized talent", "nonutilized talent"],
+      "waste-6": ["defects", "defect"],
+    };
+
+    // Normalize an answer: trim, lowercase, strip punctuation
+    function cleanAnswer(value) {
+      return (value || "").trim().toLowerCase().replace(/[^a-z\- ]/g, "").trim();
+    }
+
+    function gradeChallenge1() {
+      let correct = 0;
+      const total = Object.keys(CONCEPTS_KEY).length + Object.keys(WASTE_KEY).length;
+      for (const [id, answer] of Object.entries(CONCEPTS_KEY)) {
+        if (document.getElementById(id).value === answer) correct++;
+      }
+      for (const [id, accepted] of Object.entries(WASTE_KEY)) {
+        const picked = cleanAnswer(document.getElementById(id).value);
+        if (accepted.includes(picked)) correct++;
+      }
+      const pct = Math.round((correct / total) * 100);
+      const out = document.getElementById("result1");
+      out.textContent = correct + " of " + total + " correct — " + pct + "%";
+      out.className = "result " + (pct === 100 ? "good" : "bad");
+    }
+
+    // Python scoring notes: score_auto_graded for Challenge 1,
+    // score_rubric for Challenge 2 (no client-side auto-grading there).
+  </script>
+
+  <!-- Progress wiring: reads the generated file, updates the process_development bar. -->
+  <script src="progress.js"></script>
+  <script>
+    const pd = ELITE_HI_PROGRESS.per_competency["process_development"];
+    document.getElementById("pd-progress-fill").style.width = pd.percent + "%";
+    document.getElementById("pd-progress-label").textContent = "Progress: " + pd.percent + "%";
+  </script>
+</body>
+</html>

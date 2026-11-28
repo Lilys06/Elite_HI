@@ -113,9 +113,9 @@
   <a href="core.html">← Back to Core</a> 
   
 
-  <!-- Hero, same card pattern as health_standards.html -->
+  <!-- same card pattern as health_standards.html -->
   <div class="comp-card">
-    <img class="card-bg" src="second one.jpg" alt="">
+    <img class="card-bg" src="clinical_Infromatics.jpg" alt="">
     <div class="card-overlay"></div>
     <div class="card-content">
       <span class="card-tier">Core</span>
@@ -227,6 +227,8 @@
       a9: "Suppress"          // add-on test, not a duplicate — alert would be wrong
     };
 
+
+
     // Same pattern as score_auto_graded(): count matches / total
     function gradeRowSet(selectClass, answerKey, resultId) {
       let correct = 0;
@@ -249,6 +251,7 @@
 
     // Self-assessment: sums the three 0/1/2 picks out of 6 — the prototype
     // stand-in for score_rubric(criteria_scores), which lives in Python.
+
     function gradeWorkflow() {
       let sum = 0;
       let answered = true;
@@ -261,7 +264,16 @@
         ? `Self-assessed: ${sum} / 6 — check your write-ups against the rubric descriptions.`
         : "Pick a 0 / 1 / 2 for all three criteria to self-assess.";
     }
+    
+
   </script>
+
+        <script src="progress.js"></script>
+<script>
+  const pct = ELITE_HI_PROGRESS.per_competency["clinical_informatics"].percent;
+  document.querySelector(".progress-fill").style.width = pct + "%";
+  document.querySelector(".progress-label").textContent = "Progress: " + pct + "%";
+</script>
+
 </body>
 </html>
-

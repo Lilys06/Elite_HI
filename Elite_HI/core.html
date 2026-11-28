@@ -14,7 +14,7 @@
     <!-- Each whole card is wrapped in a link to its competency page -->
     <a href="clinical_informatics.html">
       <div class="comp-card">
-        <img class="card-bg" src="second one.jpg" alt="">
+        <img class="card-bg" src="clinical_Infromatics.jpg" alt="">
         <div class="card-overlay"></div>
         <div class="card-content">
           <span class="card-tier">Core</span>
@@ -22,9 +22,9 @@
           <p class="card-tagline">Understanding healthcare data and systems.</p>
           <p class="card-skill">EHR workflows, clinical decision support, informatics in care delivery.</p>
           <div class="progress-track">
-            <div class="progress-fill" style="width:0%"></div>
+            <div class="progress-fill" id="ci-progress-fill"></div>
           </div>
-          <span class="progress-label">Progress: 0%</span>
+          <span class="progress-label" id="ci-progress-label">Progress: 0%</span>
           <span class="card-action">Continue</span>
         </div>
       </div>
@@ -40,17 +40,32 @@
           <p class="card-tagline">The standards stack every HI student needs.</p>
           <p class="card-skill">HL7, FHIR, SNOMED CT, ICD-10, LOINC, DICOM.</p>
           <div class="progress-track">
-            <div class="progress-fill" style="width:0%"></div>
+            <div class="progress-fill" id="hs-progress-fill"></div>
           </div>
-          <span class="progress-label">Progress: 0%</span>
+          <span class="progress-label" id="hs-progress-label">Progress: 0%</span>
           <span class="card-action">Continue</span>
         </div>
       </div>
     </a>
   </main>
 
+  <script src="progress.js"></script>
+
+<!-- The JS — reads both scores and updates both bars -->
+<script>
+  const ci = ELITE_HI_PROGRESS.per_competency["clinical_informatics"];
+  const hs = ELITE_HI_PROGRESS.per_competency["health_standards"];
+
+  document.getElementById("ci-progress-fill").style.width = ci.percent + "%";
+  document.getElementById("ci-progress-label").textContent = "Progress: " + ci.percent + "%";
+
+  document.getElementById("hs-progress-fill").style.width = hs.percent + "%";
+  document.getElementById("hs-progress-label").textContent = "Progress: " + hs.percent + "%";
+</script>
+
   <!-- applied.html and advanced.html are identical skeletons with their own two
        competencies. Coming-soon cards for the other competencies can be added
        later without links. -->
+
 </body>
 </html>

@@ -126,6 +126,7 @@ OBX|1|NM|2823-3^Potassium^LOINC||4.2|mmol/L|3.5-5.1|N|||F</pre>
       m5: "ORU^R01"    // MSH-9 message type
     };
 
+    
     // Same pattern as score_auto_graded(): count matches / total
     function gradeRowSet(selectClass, answerKey, resultId) {
       let correct = 0;
@@ -144,7 +145,17 @@ OBX|1|NM|2823-3^Potassium^LOINC||4.2|mmol/L|3.5-5.1|N|||F</pre>
 
     function gradeTerminology() { gradeRowSet(".match-select", TERMINOLOGY_KEY, "terminology-result"); }
     function gradeMessage()     { gradeRowSet(".msg-select",   MESSAGE_KEY,     "message-result"); }
+
   </script>
+
+
+        <script src="progress.js"></script>
+<script>
+  const pct = ELITE_HI_PROGRESS.per_competency["health_standards"].percent;
+  document.querySelector(".progress-fill").style.width = pct + "%";
+  document.querySelector(".progress-label").textContent = "Progress: " + pct + "%";
+</script>
+
 </body>
 </html>
 

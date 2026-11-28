@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Mining — Elite HI</title>
+  <link rel="stylesheet" href="data_mining.css">
+
+</head>
+<body>
+  <a class="back-link" href="applied.html">← Back to Applied</a>
+
+  <!-- Hero card, reusing the card classes from styles.css -->
+  <div class="dm-hero">
+    <span class="tier-label">Applied</span>
+    <h1>Data Mining</h1>
+    <p class="tagline">SQL querying, data extraction, basic mining techniques.</p>
+  </div>
+
+  <!-- Progress bar, wired to the data_mining key at the bottom of the page -->
+  <div class="progress-area">
+    <div class="progress-track">
+      <div class="progress-fill" id="dm-progress-fill"></div>
+    </div>
+    <span class="progress-label" id="dm-progress-label">Progress: 0%</span>
+  </div>
+
+  <!-- ============ Challenge 1: Data Type Identification (auto-graded) ============ -->
+  <section class="challenge">
+    <span class="challenge-type">Auto-graded</span>
+    <h2>Challenge 1 — Data Type Identification</h2>
+    <p>Before you can mine data, you have to clean it. What type should each column actually be?</p>
+    <p>This table was imported with <strong>every column as varchar(50)</strong>. Pick the data type each column should really be.</p>
+
+    <table class="import-table">
+      <thead>
+        <tr>
+          <th>Column</th>
+          <th>Sample values</th>
+          <th>Correct data type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>id</td>
+          <td>1, 2, 3 …</td>
+          <td>
+            <select id="type-id">
+              <option value="">— choose —</option>
+              <option>INT</option>
+              <option>VARCHAR</option>
+              <option>NVARCHAR</option>
+              <option>FLOAT</option>
+              <option>DECIMAL</option>
+              <option>DATE</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>icd9</td>
+          <td>250.00, 401.9 …</td>
+          <td>
+            <select id="type-icd9">
+              <option value="">— choose —</option>
+              <option>INT</option>
+              <option>VARCHAR</option>
+              <option>NVARCHAR</option>
+              <option>FLOAT</option>
+              <option>DECIMAL</option>
+              <option>DATE</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>AgeAtDx</td>
+          <td>47.5, 52.0 …</td>
+          <td>
+            <select id="type-AgeAtDx">
+              <option value="">— choose —</option>
+              <option>INT</option>
+              <option>VARCHAR</option>
+              <option>NVARCHAR</option>
+              <option>FLOAT</option>
+              <option>DECIMAL</option>
+              <option>DATE</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>AgeAtFirstDM</td>
+          <td>38.2, 61.7 …</td>
+          <td>
+            <select id="type-AgeAtFirstDM">
+              <option value="">— choose —</option>
+              <option>INT</option>
+              <option>VARCHAR</option>
+              <option>NVARCHAR</option>
+              <option>FLOAT</option>
+              <option>DECIMAL</option>
+              <option>DATE</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>AgeAtDeath</td>
+          <td>71.3, 84.0 …</td>
+          <td>
+            <select id="type-AgeAtDeath">
+              <option value="">— choose —</option>
+              <option>INT</option>
+              <option>VARCHAR</option>
+              <option>NVARCHAR</option>
+              <option>FLOAT</option>
+              <option>DECIMAL</option>
+              <option>DATE</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="type-note">Hint: ICD codes keep their leading zeros, so they stay text. Ages can carry decimals.</p>
+
+    <button class="grade-btn" onclick="gradeChallenge1()">Check answers</button>
+    <div class="result" id="result1"></div>
+  </section>
+
+  <!-- ============ Challenge 2: Data Mining Concepts (auto-graded) ============ -->
+  <section class="challenge">
+    <span class="challenge-type">Auto-graded</span>
+    <h2>Challenge 2 — Data Mining Concepts</h2>
+    <p>Match each concept to its definition or use case. Two exploratory questions are folded in at the end.</p>
+
+    <div class="concept-row">
+      <label>Assigning records to predefined categories (e.g., obese vs not obese)</label>
+      <select id="concept-1">
+        <option value="">— choose —</option>
+        <option>Classification</option>
+        <option>Association rules</option>
+        <option>Regression</option>
+        <option>Clustering</option>
+      </select>
+    </div>
+    <div class="concept-row">
+      <label>Finding co-occurrence patterns (e.g., patients who smoke also share characteristic X)</label>
+      <select id="concept-2">
+        <option value="">— choose —</option>
+        <option>Classification</option>
+        <option>Association rules</option>
+        <option>Regression</option>
+        <option>Clustering</option>
+      </select>
+    </div>
+    <div class="concept-row">
+      <label>Predicting a continuous value (e.g., weight from age)</label>
+      <select id="concept-3">
+        <option value="">— choose —</option>
+        <option>Classification</option>
+        <option>Association rules</option>
+        <option>Regression</option>
+        <option>Clustering</option>
+      </select>
+    </div>
+    <div class="concept-row">
+      <label>Grouping similar records without predefined labels</label>
+      <select id="concept-4">
+        <option value="">— choose —</option>
+        <option>Classification</option>
+        <option>Association rules</option>
+        <option>Regression</option>
+        <option>Clustering</option>
+      </select>
+    </div>
+    <div class="concept-row">
+      <label>EDA question: what is the first thing you check on a newly imported table?</label>
+      <select id="concept-5">
+        <option value="">— choose —</option>
+        <option>Column data types and row counts</option>
+        <option>The final model's accuracy</option>
+        <option>Which algorithm won the Kaggle competition</option>
+      </select>
+    </div>
+    <div class="concept-row">
+      <label>EDA question: why explore the data before mining it?</label>
+      <select id="concept-6">
+        <option value="">— choose —</option>
+        <option>To find errors, odd values, and patterns worth modeling</option>
+        <option>To make the report longer</option>
+        <option>To skip the cleaning step</option>
+      </select>
+    </div>
+
+    <button class="grade-btn" onclick="gradeChallenge2()">Check answers</button>
+    <div class="result" id="result2"></div>
+  </section>
+
+  <!-- ============ Challenge 3: SQL Filtering and Cleaning (rubric-scored) ============ -->
+  <section class="challenge">
+    <span class="challenge-type">Rubric-scored</span>
+    <h2>Challenge 3 — SQL Filtering and Cleaning</h2>
+    <p>Work in the <strong>PatientLifestyle</strong> dataset (PTID, gender, age, weight, NObesity category, SMOKE, FCVC, family_history_with_overweight, MTRANS). Write your SQL in each box — these are graded against the rubric below, not auto-graded.</p>
+
+    <h3>Mini 1 — Multi-condition filtering</h3>
+    <p>Count the patients in the obese categories (Type I, II, or III) who smoke.</p>
+    <div class="sql-prompt">-- Count obese (Type I/II/III) patients who smoke
+-- Alternate prompt: family_history_with_overweight = 1 AND FCVC &gt; 1</div>
+    <textarea class="sql-answer" id="sql-mini1" placeholder="SELECT COUNT(*) FROM PatientLifestyle WHERE ..."></textarea>
+
+    <div class="rubric">
+      <h3>Mini 1 rubric (0–2 each, 6 points total with Mini 2)</h3>
+      <ul>
+        <li>Correct filtering logic (AND/OR grouping) — 0/1/2</li>
+        <li>Correct category list (Type I, II, III) — 0/1/2</li>
+        <li>Correct aggregation (COUNT) — 0/1/2</li>
+      </ul>
+    </div>
+
+    <h3>Mini 2 — Binarization</h3>
+    <p>Turn the NObesity classification column into 1/0 flags per category, one row per patient.</p>
+    <div class="sql-prompt">-- One row per PTID, one 1/0 column per NObesity category
+-- Pattern: MAX(CASE WHEN ... THEN 1 ELSE 0 END) with GROUP BY</div>
+    <textarea class="sql-answer" id="sql-mini2" placeholder="SELECT PTID, MAX(CASE WHEN NObesity = ..."></textarea>
+
+    <div class="rubric">
+      <h3>Mini 2 rubric (0–2 each)</h3>
+      <ul>
+        <li>Correct CASE logic — 0/1/2</li>
+        <li>Correct GROUP BY PTID — 0/1/2</li>
+        <li>All categories as columns — 0/1/2</li>
+      </ul>
+    </div>
+
+    <p class="type-note">These two are instructor-reviewed against the rubric. No auto-grading here. Python side: score_rubric for Challenge 3.</p>
+  </section>
+
+  <script>
+    // ============ Grading (client-side stand-in for Python score_auto_graded) ============
+
+    // Challenge 1: data types, with accepted alternatives (case-insensitive)
+    const DATA_TYPE_KEY = {
+      id:           ["int", "integer"],      // a string now, but it has to be an integer
+      icd9:         ["varchar", "nvarchar"], // codes keep leading zeros; nvarchar fine without a char count
+      AgeAtDx:      ["float", "decimal"],    // either accepted
+      AgeAtFirstDM: ["float", "decimal"],
+      AgeAtDeath:   ["float", "decimal"],
+    };
+
+    // Challenge 2: mining concepts, matched to definitions/use cases
+    const CONCEPTS_KEY = {
+      "concept-1": "Classification",     // assigning records to predefined categories
+      "concept-2": "Association rules",  // co-occurrence patterns
+      "concept-3": "Regression",         // predicting a continuous value
+      "concept-4": "Clustering",         // grouping without predefined labels
+      "concept-5": "Column data types and row counts",
+      "concept-6": "To find errors, odd values, and patterns worth modeling",
+    };
+
+    // Normalize an answer: trim, lowercase, strip parentheticals
+    // so "NVARCHAR(50)" counts the same as "nvarchar".
+    function cleanAnswer(value) {
+      return (value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\(.*?\)/g, "")
+        .trim();
+    }
+
+    // Challenge 1: each column accepts a LIST of alternatives, partial credit
+    function gradeChallenge1() {
+      let correct = 0;
+      for (const [column, accepted] of Object.entries(DATA_TYPE_KEY)) {
+        const picked = cleanAnswer(document.getElementById("type-" + column).value);
+        if (accepted.includes(picked)) correct++;
+      }
+      const pct = Math.round((correct / Object.keys(DATA_TYPE_KEY).length) * 100);
+      const out = document.getElementById("result1");
+      out.textContent = correct + " of 5 correct — " + pct + "%";
+      out.className = "result " + (pct === 100 ? "good" : "bad");
+    }
+
+    // Challenge 2: exact match against the key, partial credit
+    function gradeChallenge2() {
+      let correct = 0;
+      for (const [id, answer] of Object.entries(CONCEPTS_KEY)) {
+        const picked = document.getElementById(id).value;
+        if (picked === answer) correct++;
+      }
+      const pct = Math.round((correct / Object.keys(CONCEPTS_KEY).length) * 100);
+      const out = document.getElementById("result2");
+      out.textContent = correct + " of 6 correct — " + pct + "%";
+      out.className = "result " + (pct === 100 ? "good" : "bad");
+    }
+
+    // Python scoring notes: score_auto_graded for Challenges 1–2,
+    // score_rubric for Challenge 3 (no client-side auto-grading there).
+  </script>
+
+  <!-- Progress wiring: reads the generated file, updates the data_mining bar.
+       No ../ prefix — everything lives in the one Elite_HI folder. -->
+  <script src="progress.js"></script>
+  <script>
+    const dm = ELITE_HI_PROGRESS.per_competency["data_mining"];
+    document.getElementById("dm-progress-fill").style.width = dm.percent + "%";
+    document.getElementById("dm-progress-label").textContent = "Progress: " + dm.percent + "%";
+  </script>
+</body>
+</html>

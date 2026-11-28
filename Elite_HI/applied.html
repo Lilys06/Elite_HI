@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applied — Elite HI</title>
+  <link rel="stylesheet" href="applied.styles.css">
+</head>
+<body>
+  <a href="index.html"> Back</a>
+  <h1>Applied</h1>
+
+  <main>
+    <!-- Each whole card is wrapped in a link to its competency page -->
+    <a href="data_mining.html">
+      <div class="comp-card">
+        <img class="card-bg" src="data_mining.jpg" alt="">
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <span class="card-tier">Applied</span>
+          <h2 class="card-title">Data Mining</h2>
+          <p class="card-tagline">Extracting insights from large datasets.</p>
+          <p class="card-skill">SQL querying, data extraction, basic mining techniques.</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="dm-progress-fill"></div>
+          </div>
+          <span class="progress-label" id="dm-progress-label">Progress: 0%</span>
+          <span class="card-action">Continue</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="process_development.html">
+      <div class="comp-card">
+        <img class="card-bg" src="process_development.jpg" alt="">
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <span class="card-tier">Applied</span>
+          <h2 class="card-title">Process Development</h2>
+          <p class="card-tagline">Built around improvement methods, with a full PDSA cycle plus a Lean waste analysis on a mock clinic process.</p>
+          <p class="card-skill">PDSA cycles, Lean, Six Sigma.</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="pd-progress-fill"></div>
+          </div>
+          <span class="progress-label" id="pd-progress-label">Progress: 0%</span>
+          <span class="card-action">Continue</span>
+        </div>
+      </div>
+    </a>
+  </main>
+
+<!-- The JS — reads both scores and updates both bars -->
+<!-- Fix later to reflect applied competencies -->
+
+  <script src="progress.js"></script>
+  <script>
+    const dm = ELITE_HI_PROGRESS.per_competency["data_mining"];
+    document.getElementById("dm-progress-fill").style.width = dm.percent + "%";
+    document.getElementById("dm-progress-label").textContent = "Progress: " + dm.percent + "%";
+    
+    const pd = ELITE_HI_PROGRESS.per_competency["process_development"];
+    document.getElementById("pd-progress-fill").style.width = pd.percent + "%";
+    document.getElementById("pd-progress-label").textContent = "Progress: " + pd.percent + "%";
+  </script>
+
+</body>
+</html>

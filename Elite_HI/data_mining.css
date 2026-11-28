@@ -1,0 +1,214 @@
+
+    /* Data-Mining page-specific styles (same pattern as clinical_informatics.html */
+
+    .dm-hero {
+      background-image: linear-gradient(rgba(10, 18, 38, 0.55), rgba(10, 18, 38, 0.75)),
+                        url("data_mining.jpg"); /* your dark-blue particle banner — drop it in the folder with this name, or change the filename here */
+      background-size: cover;
+      background-position: center;
+      border-radius: 16px;
+      padding: 40px 28px;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+
+    .dm-hero .tier-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .dm-hero h1 {
+      font-size: 2.2rem;
+      margin: 6px 0 8px;
+    }
+
+    .dm-hero .tagline {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #5b6675;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .challenge {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 20, 28, 0.08);
+    }
+
+    .challenge h2 {
+      margin: 0 0 4px;
+      font-size: 1.3rem;
+    }
+
+    .challenge .challenge-type {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #5b6675;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .challenge p {
+      color: #333;
+      line-height: 1.5;
+    }
+
+    /* Challenge 1: the imported table, every column varchar(50) */
+    .import-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.9rem;
+    }
+
+    .import-table th,
+    .import-table td {
+      border: 1px solid #d9d9d9;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .import-table th {
+      background: #f2f4f7;
+    }
+
+    .import-table select {
+      width: 100%;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #c9ced6;
+      font-size: 0.9rem;
+    }
+
+    .type-note {
+      font-size: 0.85rem;
+      color: #5b6675;
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    /* Challenge 2: concept dropdowns */
+    .concept-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .concept-row label {
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .concept-row select {
+      flex: 1;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #c9ced6;
+      font-size: 0.9rem;
+    }
+
+    /* Challenge 3: rubric display + SQL answer boxes */
+    .rubric {
+      background: #f2f4f7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    .rubric h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+    }
+
+    .rubric ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .rubric li { margin: 4px 0; }
+
+    .sql-prompt {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      background: #0f1420;
+      color: #d7e3f4;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 12px 0;
+      white-space: pre;
+    }
+
+    .sql-answer {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 12px;
+      border: 1px solid #c9ced6;
+      padding: 12px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    .grade-btn {
+      background: #2e7d6f;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .grade-btn:hover { background: #266a5e; }
+
+    .result {
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .result.good { color: #2e7d6f; }
+    .result.bad  { color: #b3402e; }
+
+    /* Progress bar (same classes as the other pages) */
+    .progress-area {
+      margin: 24px 0;
+    }
+
+    .progress-track {
+      background: #d9d9d9;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: var(--progress-color, #2e7d6f);
+      height: 100%;
+      width: 0%;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
