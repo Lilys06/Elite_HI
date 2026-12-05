@@ -155,3 +155,20 @@
     .result { margin-top: 12px; font-weight: 600; }
     .progress-area { max-width: 720px; margin: 8px auto 40px; padding: 0 24px; }
     
+/* Tier gating (gating.js) */
+.tier-locked {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.lock-indicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(15, 32, 39, 0.75);
+  color: #ffffff;
+  font-size: 0.8rem;
+}

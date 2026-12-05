@@ -1,0 +1,180 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Develop an App — Elite HI</title>
+  <!-- the advanced tier borrows applied.styles.css for now (CHANGE TO ADVANCED LATER) -->
+  <link rel="stylesheet" href="applied.styles.css">
+  <link rel="stylesheet" href="develop_an_app.css">
+</head>
+<body>
+
+  <!-- numbered slide navigation, right edge -->
+  <nav class="slide-nav" aria-label="Page slides">
+    <a href="#slide-1" class="slide-nav-link">1</a>
+    <a href="#slide-2" class="slide-nav-link">2</a>
+    <a href="#slide-3" class="slide-nav-link">3</a>
+    <a href="#slide-4" class="slide-nav-link">4</a>
+  </nav>
+
+  <a class="back-link" href="advanced.html">← Back to tiers</a>
+
+  <!-- Slide 1 — role assignment -->
+  <section class="slide" id="slide-1">
+    <div class="daa-hero">
+      <span class="tier-label">ADVANCED</span>
+      <h1>Develop an App</h1>
+      <p class="tagline">Build and demo a small health app prototype.</p>
+    </div>
+    <div class="challenge">
+      <p class="challenge-type">Your role</p>
+      <h2>You are an app developer for NovaCare Health Partners</h2>
+      <p class="instructions">NovaCare Health Partners is a multi-site outpatient network. Leadership has set one organizational goal: reduce missed follow-up appointments. Your goal as the app developer: build an app that helps patients schedule and remember their follow-up visits.</p>
+      <p class="instructions">The slides run in order. Slide 2 is your first challenge: place each project action at the stage where it belongs.</p>
+    </div>
+  </section>
+
+  <!-- Slide 2 — Challenge 1: drag-and-drop matching -->
+  <section class="slide" id="slide-2">
+    <div class="challenge">
+      <p class="challenge-type">Challenge 1 · Auto-graded</p>
+      <h2>First Steps: Match Each Action to Its Stage</h2>
+      <p class="instructions">A real app project moves through stages, and the order matters. Drag each action from the left onto the stage box it belongs to. When every action is placed, submit to see your score.</p>
+
+      <div class="match-board">
+        <div class="match-pool" id="match-pool">
+          <div class="drag-item" draggable="true" data-id="3">Write user stories for the key features</div>
+          <div class="drag-item" draggable="true" data-id="7">Roll the app out to all clinic locations</div>
+          <div class="drag-item" draggable="true" data-id="1">Meet with clinic operations to learn the current scheduling workflow</div>
+          <div class="drag-item" draggable="true" data-id="5">Build the appointment reminder feature</div>
+          <div class="drag-item" draggable="true" data-id="2">Survey patients about how they want appointment reminders</div>
+          <div class="drag-item" draggable="true" data-id="8">Track missed-appointment rates after launch</div>
+          <div class="drag-item" draggable="true" data-id="4">Sketch wireframes of the main screens</div>
+          <div class="drag-item" draggable="true" data-id="6">Test the app with a few clinic staff</div>
+        </div>
+        <div class="match-zones">
+          <div class="drop-zone" data-category="understand">
+            <h3>Understand the problem</h3>
+          </div>
+          <div class="drop-zone" data-category="design">
+            <h3>Design the solution</h3>
+          </div>
+          <div class="drop-zone" data-category="build">
+            <h3>Build & test</h3>
+          </div>
+          <div class="drop-zone" data-category="launch">
+            <h3>Launch & evaluate</h3>
+          </div>
+        </div>
+      </div>
+
+      <button class="grade-btn" id="grade-btn">Submit</button>
+      <button class="retry-btn" id="retry-btn" hidden>Try again</button>
+      <p class="result" id="match-result"></p>
+      <p class="review-note" id="match-review"></p>
+    </div>
+  </section>
+
+  <!-- Slide 3 — Challenge 2 placeholder -->
+  <section class="slide" id="slide-3">
+    <div class="challenge">
+      <p class="challenge-type">Challenge 2 · Reserved</p>
+      <h2>Coming later</h2>
+      <p class="instructions">This spot is reserved for the next technical challenge. Nothing is built here yet.</p>
+    </div>
+  </section>
+
+  <!-- Slide 4 — Challenge 3 placeholder -->
+  <section class="slide" id="slide-4">
+    <div class="challenge">
+      <p class="challenge-type">Challenge 3 · Reserved</p>
+      <h2>Coming later</h2>
+      <p class="instructions">This spot is reserved for the final technical challenge. Nothing is built here yet.</p>
+    </div>
+  </section>
+
+  <!-- progress bar -->
+  <div class="progress-area">
+    <div class="progress-track" id="daa-progress-track">
+      <div class="progress-fill" id="daa-progress-fill"></div>
+    </div>
+    <p class="progress-label" id="daa-progress-label">Progress: 0%</p>
+  </div>
+
+  <script src="progress.js"></script>
+  <script>
+    // ---- Challenge 1: drag-and-drop matching ----
+    const ANSWER_KEY = {
+      1: 'understand', 2: 'understand',
+      3: 'design',     4: 'design',
+      5: 'build',      6: 'build',
+      7: 'launch',     8: 'launch'
+    };
+
+    const pool = document.getElementById('match-pool');
+    const zones = Array.from(document.querySelectorAll('.drop-zone'));
+    const gradeBtn = document.getElementById('grade-btn');
+    const retryBtn = document.getElementById('retry-btn');
+    const resultEl = document.getElementById('match-result');
+    const reviewEl = document.getElementById('match-review');
+
+    document.querySelectorAll('.drag-item').forEach(item => {
+      item.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', item.dataset.id);
+      });
+    });
+
+    // the pool and every zone accept drops, so items can be moved back out
+    [pool, ...zones].forEach(target => {
+      target.addEventListener('dragover', e => e.preventDefault());
+      target.addEventListener('drop', e => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');
+        const item = document.querySelector('.drag-item[data-id="' + id + '"]');
+        if (item) target.appendChild(item);
+      });
+    });
+
+    gradeBtn.addEventListener('click', () => {
+      let correct = 0;
+      document.querySelectorAll('.drag-item').forEach(item => {
+        const zone = item.closest('.drop-zone');
+        const given = zone ? zone.dataset.category : null;
+        item.classList.remove('correct', 'incorrect');
+        if (given === ANSWER_KEY[item.dataset.id]) {
+          item.classList.add('correct');
+          correct++;
+        } else {
+          item.classList.add('incorrect');
+        }
+      });
+      const pct = Math.round((correct / 8) * 100);
+      resultEl.textContent = 'You matched ' + correct + ' of 8 actions correctly — ' + pct + '%';
+      reviewEl.textContent = correct === 8
+        ? 'All eight in the right stage. Requirements and audience research really do come before code.'
+        : 'Green rows are in the right stage. Red ones belong somewhere else — drag them again and resubmit.';
+      retryBtn.hidden = false;
+    });
+
+    retryBtn.addEventListener('click', () => {
+      document.querySelectorAll('.drag-item').forEach(item => {
+        item.classList.remove('correct', 'incorrect');
+        pool.appendChild(item);
+      });
+      resultEl.textContent = '';
+      reviewEl.textContent = '';
+      retryBtn.hidden = true;
+    });
+
+    // ---- progress bar wiring (same pattern as the other pages) ----
+    const entry = window.ELITE_PROGRESS && window.ELITE_PROGRESS['develop_an_app'];
+    if (entry) {
+      document.getElementById('daa-progress-fill').style.width = entry.percent + '%';
+      document.getElementById('daa-progress-label').textContent = 'Progress: ' + entry.percent + '%';
+    }
+  </script>
+</body>
+</html>

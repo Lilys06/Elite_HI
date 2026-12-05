@@ -1,5 +1,5 @@
 const ELITE_HI_PROGRESS = {
-  "generated_at": "2026-11-27T23:07:10",
+  "generated_at": "2026-12-05T10:11:09",
   "student_id": 1,
   "per_competency": {
     "clinical_informatics": {
@@ -19,8 +19,8 @@ const ELITE_HI_PROGRESS = {
       "label": "In progress"
     },
     "ai_prompting": {
-      "percent": 0,
-      "label": "Not started"
+      "percent": 93,
+      "label": "In progress"
     },
     "develop_an_app": {
       "percent": 0,
@@ -28,7 +28,7 @@ const ELITE_HI_PROGRESS = {
     }
   },
   "overall": {
-    "percent": 61,
+    "percent": 77,
     "label": "In progress"
   },
   "tiers_unlocked": {

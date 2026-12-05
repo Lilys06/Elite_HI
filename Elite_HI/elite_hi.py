@@ -121,7 +121,7 @@ def score_challenge(challenge, submission):
 # PROGRESS — SQLite stores the state, Python computes the %s
 # ============================================================
 
-def record_progress(db_path, student_id, competency_id, challenge_index, score):
+def record_progress(student_id, competency_id, challenge_index, score, db_path = "Elite_HI.db"):
     """Store one graded challenge score in the progress table.
     challenge_id follows the f'{competency_id}_{index}' pattern so
     compute_progress() can find it again. Re-submitting the same

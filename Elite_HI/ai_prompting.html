@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompting — Elite HI</title>
+  <!-- Global card styles + this page's own styles -->
+  <link rel="stylesheet" href="ai_prompting.css">
+</head>
+<body>
+  <!-- advanced.html doesn't exist yet — this points at index.html for now.
+       Swap the href to advanced.html when the Advanced tier page lands. -->
+  <a href="advanced.html" class="back-link">← Back to tiers</a>
+
+  <!-- Hero card: same anatomy as every Elite HI card.
+       Banner: CSS gradient for now — slot a banner image in here the same
+       way the PD gear banner sits on applied.html, once you pick one. -->
+  <section class="ai-hero">
+    <div class="tier-label">Advanced</div>
+    <h1>AI Prompting</h1>
+    <p class="tagline">Prompt design, LLM use in healthcare, evaluating outputs.</p>
+  </section>
+  <br>
+
+  <!-- Progress bar: wired to progress.js like every other page -->
+  <div class="progress-track">
+    <div class="progress-fill" id="ai-progress-fill"></div>
+  </div>
+  <span class="progress-label" id="ai-progress-label">Progress: 0%</span>
+
+  <main>
+    <!-- ==========================================================
+         CHALLENGE 1 — Prompting Concepts (auto-graded)
+         Python note: this whole challenge is one DB row
+         (ai_prompting_0), scored with score_auto_graded().
+         ========================================================== -->
+    <section class="challenge" id="challenge1">
+      <span class="challenge-type">Challenge 1 · Auto-graded</span>
+      <h2>Prompting Concepts in HI Scenarios</h2>
+      <p class="instructions">
+        Ten real health-informatics situations. For each one, pick the
+        prompting method that fits best — the same match you would make
+        on the job. Every method from the taxonomy shows up somewhere,
+        either as an answer or a distractor.
+      </p>
+
+      <div class="q">
+        <p>1. Pull structured fields from a clinical note into strict JSON. The output schema must be followed exactly, every time.</p>
+        <select id="ai-1">
+          <option value="">— choose —</option>
+          <option value="structural">System / structural prompting</option>
+          <option value="fewshot">Few-shot prompting</option>
+          <option value="zeroshot">Zero-shot prompting</option>
+          <option value="meta">Meta-prompting</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>2. Translate a short discharge instruction into Spanish. A simple task, no examples needed.</p>
+        <select id="ai-2">
+          <option value="">— choose —</option>
+          <option value="zeroshot">Zero-shot prompting</option>
+          <option value="oneshot">One-shot prompting</option>
+          <option value="cot">Chain-of-thought prompting</option>
+          <option value="contextual">Contextual prompting</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>3. Tag 200 free-text patient complaints using your exact category list. You attach three complaints you already tagged as models.</p>
+        <select id="ai-3">
+          <option value="">— choose —</option>
+          <option value="fewshot">Few-shot prompting</option>
+          <option value="zeroshot">Zero-shot prompting</option>
+          <option value="role">Role-based prompting</option>
+          <option value="negative">Negative prompting</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>4. A SQL query returns the wrong patient counts. You want the model to reason through each join step by step before giving the corrected query.</p>
+        <select id="ai-4">
+          <option value="">— choose —</option>
+          <option value="cot">Chain-of-thought prompting</option>
+          <option value="tot">Tree-of-thoughts prompting</option>
+          <option value="selfconsistency">Self-consistency prompting</option>
+          <option value="stepback">Step-back prompting</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>5. You want critique of a patient portal redesign from the perspective of an experienced UX researcher.</p>
+        <select id="ai-5">
+          <option value="">— choose —</option>
+          <option value="role">Role-based prompting</option>
+          <option value="contextual">Contextual prompting</option>
+          <option value="structural">System / structural prompting</option>
+          <option value="chaining">Prompt chaining</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>6. Answer scheduling questions using only the clinic's referral policy document, which you attach as context.</p>
+        <select id="ai-6">
+          <option value="">— choose —</option>
+          <option value="contextual">Contextual prompting</option>
+          <option value="zeroshot">Zero-shot prompting</option>
+          <option value="fewshot">Few-shot prompting</option>
+          <option value="react">ReAct prompting</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>7. Generate a patient summary that must NOT include lab values or medication names.</p>
+        <select id="ai-7">
+          <option value="">— choose —</option>
+          <option value="negative">Negative prompting</option>
+          <option value="structural">System / structural prompting</option>
+          <option value="stepback">Step-back prompting</option>
+          <option value="meta">Meta-prompting</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>8. Before fixing a messy quality dashboard, have the model first state the general data-quality principles that apply, then apply them to the specific problem.</p>
+        <select id="ai-8">
+          <option value="">— choose —</option>
+          <option value="stepback">Step-back prompting</option>
+          <option value="cot">Chain-of-thought prompting</option>
+          <option value="selfconsistency">Self-consistency prompting</option>
+          <option value="tot">Tree-of-thoughts prompting</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>9. A high-stakes code fix. You run the same reasoning prompt several independent times and go with the answer that comes up most.</p>
+        <select id="ai-9">
+          <option value="">— choose —</option>
+          <option value="selfconsistency">Self-consistency prompting</option>
+          <option value="tot">Tree-of-thoughts prompting</option>
+          <option value="cot">Chain-of-thought prompting</option>
+          <option value="react">ReAct prompting</option>
+        </select>
+      </div>
+      <div class="q">
+        <p>10. Build a long policy brief by drafting an outline first, then prompting each section separately, feeding each output into the next prompt.</p>
+        <select id="ai-10">
+          <option value="">— choose —</option>
+          <option value="chaining">Prompt chaining</option>
+          <option value="meta">Meta-prompting</option>
+          <option value="fewshot">Few-shot prompting</option>
+          <option value="role">Role-based prompting</option>
+        </select>
+      </div>
+
+      <button class="grade-btn" onclick="gradeChallenge1()">Check answers</button>
+      <p class="result" id="result1"></p>
+    </section>
+
+    <!-- ==========================================================
+         CHALLENGE 2 — Applied Prompt Building (rubric-scored)
+         Python note: this challenge is one DB row
+         (ai_prompting_1), scored with score_rubric().
+         No client-side auto-grading — same honest pattern as the
+         CI EHR set and the DM SQL minis: rubric displayed, answers
+         written in, instructor review does the scoring.
+         ========================================================== -->
+    <section class="challenge" id="challenge2">
+      <span class="challenge-type">Challenge 2 · Rubric-scored</span>
+      <h2>Applied Prompt Building</h2>
+      <p class="instructions">
+        Two messy, real HI tasks. In Part A you build a prompt chain.
+        In Part B you use progressive outlining. The Andrew Ng habits
+        are the scoring backbone: iterate, manage context, verify.
+      </p>
+
+      <!-- ---------- Part A: the prompt chain ---------- -->
+      <h3>Part A — Build a prompt chain</h3>
+      <div class="scenario">
+        <strong>The task:</strong> a jargon-heavy hospital discharge note
+        needs to become a patient education summary a patient would
+        actually understand. The note mixes diagnoses, lab values,
+        medication names, and follow-up instructions in clinical language.
+        <br><br>
+        <strong>Your job:</strong> write the chain — at least three prompts
+        where each output feeds the next. A working shape:
+        <br>1. a draft prompt that extracts and simplifies,
+        <br>2. a critique prompt that asks hard questions with neutral,
+        objective framing (no leading questions — you are checking for
+        sycophancy, not fishing for praise),
+        <br>3. a revise prompt that fixes what the critique found and
+        sets the final reading level.
+      </div>
+      <p class="instructions">
+        Write out each prompt in the chain as you would actually give it,
+        plus one sentence per prompt on what it is doing. Note where you
+        would start a fresh chat to keep the context window relevant.
+      </p>
+      <textarea class="sql-answer" id="chain-answer" placeholder="Prompt 1 (draft): ...
+Prompt 2 (critique, neutral framing): ...
+Prompt 3 (revise): ...
+Where the context gets managed: ..."></textarea>
+
+      <!-- ---------- Part B: progressive outlining ---------- -->
+      <h3>Part B — Progressive outlining</h3>
+      <div class="scenario">
+        <strong>The task:</strong> identify high-utilizer patients from a
+        claims dataset — patients whose visit frequency stands out — and
+        present the pattern to a clinic manager. Asking the AI to write
+        the analysis in one shot produces generic filler. Instead:
+        <br>1. brainstorm angles with the model,
+        <br>2. have it critique the outline it proposed,
+        <br>3. iterate the outline until it is specific to this dataset,
+        <br>4. only then draft the final analysis.
+      </div>
+      <p class="instructions">
+        Show your outline at two stages (first pass and improved pass) and
+        write the final one-paragraph analysis. Note one place where the
+        model's own knowledge is enough, one place where you would need a
+        web search for real-time information, and one place where deep
+        research would earn its keep.
+      </p>
+      <textarea class="sql-answer" id="outline-answer" placeholder="Outline, first pass: ...
+Outline, improved pass: ...
+Final analysis paragraph: ...
+Knowledge vs web search vs deep research: ..."></textarea>
+
+      <div class="rubric">
+        <strong>Rubric (0–2 each, 8 points):</strong>
+        <ul>
+          <li><strong>Context use:</strong> the right background is fed in and the context window is kept relevant (files, policy text, examples — not everything dumped in)</li>
+          <li><strong>Avoiding sycophancy:</strong> the critique prompt uses neutral, non-leading framing, so the model pushes back instead of agreeing</li>
+          <li><strong>Iteration:</strong> the chain and outline show real revision between passes, not one-shot output restyled</li>
+          <li><strong>Verification:</strong> conclusions are checked — the model's claims about the data are tested before they reach the summary or the presentation</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CHALLENGE 3 — reserved placeholder, NOT built
+         ========================================================== -->
+    <section class="challenge" id="challenge3">
+      <span class="challenge-type">Challenge 3 · Reserved</span>
+      <h2>Coming later</h2>
+      <p class="instructions">
+        This spot is reserved for future expansion. Nothing is built
+        here yet. If two challenges ever feel too small for this
+        competency, a third lands here. 
+        <br>
+        Leading candidate: a validated
+        prompt library for HI tasks, which is also the 100% challenge
+        named for this competency on the Skills page.
+      </p>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       GRADING SCRIPT — client-side stand-in for the Python scoring
+       (score_auto_graded for Challenge 1, score_rubric for 2)
+       ============================================================ -->
+  <script>
+    // ---- Challenge 1: prompting concept key --------------------
+    const AI_KEY = {
+      "ai-1": "structural",
+      "ai-2": "zeroshot",
+      "ai-3": "fewshot",
+      "ai-4": "cot",
+      "ai-5": "role",
+      "ai-6": "contextual",
+      "ai-7": "negative",
+      "ai-8": "stepback",
+      "ai-9": "selfconsistency",
+      "ai-10": "chaining"
+    };
+
+    // Shared helper: trim, lowercase, strip parentheticals
+    function cleanAnswer(value) {
+      return value.trim().toLowerCase().replace(/\(.*\)/, "");
+    }
+
+    // Challenge 1: partial credit across the 10 concept items
+    function gradeChallenge1() {
+      let correct = 0;
+      let total = 0;
+      for (const [selectId, answer_key] of Object.entries(AI_KEY)) {
+        total++;
+        if (document.getElementById(selectId).value === answer_key) correct++;
+      }
+      const pct = Math.round((correct / total) * 100);
+      const result = document.getElementById("result1");
+      result.textContent = `${correct}/${total} correct — ${pct}%`;
+      result.style.color = pct === 100 ? "#2e7d6f" : "#5b6675";
+    }
+  </script>
+
+  <!-- Progress: same wiring as every page -->
+  <script src="progress.js"></script>
+  <script>
+    const ai = ELITE_HI_PROGRESS.per_competency["ai_prompting"];
+    document.getElementById("ai-progress-fill").style.width = ai.percent + "%";
+    document.getElementById("ai-progress-label").textContent = "Progress: " + ai.percent + "%";
+  </script>
+</body>
+</html>

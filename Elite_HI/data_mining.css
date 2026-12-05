@@ -3,7 +3,7 @@
 
     .dm-hero {
       background-image: linear-gradient(rgba(10, 18, 38, 0.55), rgba(10, 18, 38, 0.75)),
-                        url("data_mining.jpg"); /* your dark-blue particle banner — drop it in the folder with this name, or change the filename here */
+                        url("data_mining.jpg"); 
       background-size: cover;
       background-position: center;
       border-radius: 16px;

@@ -1,0 +1,157 @@
+:root {
+  --card-radius: 16px;
+  --progress-color: #2e7d6f;   /* one program-wide progress color */
+  --overlay-dark: rgba(15, 20, 28, 0.65);
+}
+
+.comp-card {
+  position: relative;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
+  padding: 20px;
+}
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--overlay-dark), rgba(15, 20, 28, 0.15));
+  z-index: 1;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-tier {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.card-title {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.card-tagline, .card-skill {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.progress-track {
+  background: #d9d9d9;   /* neutral gray track */
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--progress-color);
+  height: 100%;
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  font-weight: 600;   /* percentage always visible as text, never color alone */
+}
+
+.card-action {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+    /* Challenge-section styles, specific to Health Standards. */
+    
+    .challenge {
+      background: #fff;
+      border-radius: var(--card-radius, 16px);
+      padding: 24px;
+      margin: 24px auto;
+      max-width: 720px;
+      box-shadow: 0 2px 8px rgba(15, 20, 28, 0.08);
+      color: #1c2430;
+    }
+    .challenge h2 { margin: 0 0 4px; }
+    .challenge-type {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5b6675;
+      margin: 0 0 12px;
+    }
+    .instructions { font-size: 0.95rem; margin: 0 0 16px; }
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eef1f4;
+    }
+    .match-row .term { font-size: 0.95rem; }
+    .match-row select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #c9d1d9;
+      font-size: 0.9rem;
+      min-width: 180px;
+    }
+    .match-row.correct select { border-color: #2e7d6f; background: #eef7f4; }
+    .match-row.incorrect select { border-color: #b3564d; background: #faf0ef; }
+    .hl7 {
+      background: #10161f;
+      color: #d7e3ee;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0 0 16px;
+    }
+    .question-row {
+      padding: 8px 0;
+      border-bottom: 1px solid #eef1f4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .question-row select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #c9d1d9;
+      font-size: 0.9rem;
+      min-width: 180px;
+    }
+    .question-row.correct select { border-color: #2e7d6f; background: #eef7f4; }
+    .question-row.incorrect select { border-color: #b3564d; background: #faf0ef; }
+    .submit-btn {
+      margin-top: 16px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 999px;
+      background: var(--progress-color, #2e7d6f);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result { margin-top: 12px; font-weight: 600; }
+    .progress-area { max-width: 720px; margin: 8px auto 40px; padding: 0 24px; }
+    

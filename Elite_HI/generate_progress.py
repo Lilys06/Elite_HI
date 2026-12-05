@@ -4,9 +4,9 @@
 import json
 from datetime import datetime
 
-import elite_hi  # our own module — reuse its functions, don't duplicate logic
+import elite_hi  # Built custom Elite_HI module. Reuse its functions
 
-# --- Settings: set DB_PATH to your actual database filename ---
+# --- Settings ---
 DB_PATH = "Elite_HI.db"
 STUDENT_ID = 1  # the test student 
 OUTPUT_JSON = "progress.json"
@@ -14,7 +14,7 @@ OUTPUT_JS = "progress.js"
 
 
 def main():
-    # Pull the numbers from elite_hi.py itself — one source of truth.
+    # Pull the numbers from elite_hi.py itself 
     progress = elite_hi.compute_progress(STUDENT_ID, DB_PATH)
     gating = elite_hi.check_gating(STUDENT_ID, DB_PATH)
 
@@ -32,8 +32,7 @@ def main():
 
     # File 2: the same data as a JS variable. WHY both files exist:
     # browsers block fetch() on pages opened by double-click (file://),
-    # but a <script src="progress.js"> always works — so the HTML
-    # gets the numbers either way.
+    # but a <script src="progress.js"> always works. The HTML gets the numbers either way.
     
     with open(OUTPUT_JS, "w") as f:
         f.write("const ELITE_HI_PROGRESS = ")

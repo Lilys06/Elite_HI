@@ -12,7 +12,7 @@
 
   <main>
     <!-- Each whole card is wrapped in a link to its competency page -->
-    <a href="data_mining.html">
+    <a href="data_mining.html" data-tier="applied">
       <div class="comp-card">
         <img class="card-bg" src="data_mining.jpg" alt="">
         <div class="card-overlay"></div>
@@ -28,9 +28,10 @@
           <span class="card-action">Continue</span>
         </div>
       </div>
-    </a>
+      </a>
+      <br>
 
-    <a href="process_development.html">
+  <a href="process_development.html" data-tier="applied">
       <div class="comp-card">
         <img class="card-bg" src="process_development.jpg" alt="">
         <div class="card-overlay"></div>
@@ -46,7 +47,7 @@
           <span class="card-action">Continue</span>
         </div>
       </div>
-    </a>
+      </a>
   </main>
 
 <!-- The JS — reads both scores and updates both bars -->
@@ -62,6 +63,12 @@
     document.getElementById("pd-progress-fill").style.width = pd.percent + "%";
     document.getElementById("pd-progress-label").textContent = "Progress: " + pd.percent + "%";
   </script>
+
+  <!-- Tier gating: after progress.js -->
+<script src="gating.js"></script>
+<script>
+  applyTierGate("core", "applied");
+</script>
 
 </body>
 </html>

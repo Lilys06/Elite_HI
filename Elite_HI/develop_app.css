@@ -1,0 +1,194 @@
+/* develop_an_app.css — Develop an App page styles.
+   The challenge frame mirrors clinical_info.css on purpose — both pages
+   share the Elite HI design language, so the values match CI's exactly.
+   The hero and the drag-and-drop board are unique to this page. */
+
+/* ---------- Hero (navy-teal, unique to this page) ---------- */
+
+.daa-hero {
+  background: linear-gradient(135deg, #0f2027 0%, #1b3a4b 55%, #2c5364 100%);
+  color: #ffffff;
+  padding: 28px 24px;
+  border-radius: 14px;
+}
+
+.daa-hero .tier-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.daa-hero h1 { margin: 0 0 4px; }
+
+.daa-hero .tagline { margin: 0; opacity: 0.85; }
+
+/* ---------- Challenge frame (shared with clinical_info.css) ---------- */
+
+.challenge {
+  background: #fff;
+  border-radius: var(--card-radius, 16px);
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 720px;
+  box-shadow: 0 2px 8px rgba(15, 20, 28, 0.08);
+  color: #1c2430;
+}
+
+.challenge h2 { margin: 0 0 4px; }
+
+.challenge-type {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b6675;
+  margin: 0 0 12px;
+}
+
+.instructions { font-size: 0.95rem; margin: 0 0 16px; }
+
+/* ---------- Slide flow ---------- */
+
+.slide { padding: 8px 0; }
+
+/* numbered navigation strip, right edge */
+.slide-nav {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 5;
+}
+
+.slide-nav-link {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 32, 39, 0.85);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.slide-nav-link:hover { background: var(--progress-color, #2e7d6f); }
+
+.back-link {
+  display: inline-block;
+  margin: 16px 24px 0;
+  font-size: 0.9rem;
+  color: #2e5f8a;
+  text-decoration: none;
+}
+
+/* ---------- Drag-and-drop matching board ---------- */
+
+.match-board {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.match-pool {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+}
+
+.drag-item {
+  background: #f6f8fa;
+  border: 1px solid #c9d1d9;
+  border-left: 4px solid #2e5f8a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  cursor: grab;
+}
+
+.drag-item:active { cursor: grabbing; }
+
+.drag-item.correct { border-color: #2e7d6f; background: #eef7f4; }
+.drag-item.incorrect { border-color: #b3564d; background: #faf0ef; }
+
+.match-zones {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drop-zone {
+  border: 2px dashed #c9d1d9;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 88px;
+  background: #fbfcfd;
+}
+
+.drop-zone h3 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5b6675;
+}
+
+.drop-zone .drag-item { font-size: 0.85rem; }
+
+/* ---------- Grade / retry ---------- */
+
+.grade-btn, .retry-btn {
+  margin-top: 16px;
+  margin-right: 8px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--progress-color, #2e7d6f);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.retry-btn { background: #5b6675; }
+
+.result { margin-top: 12px; font-weight: 600; }
+
+.review-note {
+  font-size: 0.85rem;
+  color: #5b6675;
+  margin: 8px 0 0;
+}
+
+/* ---------- Progress bar (shared pattern) ---------- */
+
+.progress-area { max-width: 720px; margin: 8px auto 40px; padding: 0 24px; }
+
+.progress-track {
+  background: #d9d9d9;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--progress-color);
+  height: 100%;
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}

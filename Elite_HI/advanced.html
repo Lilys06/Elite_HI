@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced — Elite HI</title>
+  <link rel="stylesheet" href="applied.styles.css"> <!-- CHANGE TO ADVANCED LATER-->
+</head>
+<body>
+  <a href="index.html"> Back</a>
+  <h1>Advanced</h1>
+
+  <main>
+    <!-- Each whole card is wrapped in a link to its competency page -->
+    <a href="ai_prompting.html" data-tier="advanced">
+      <div class="comp-card">
+        <img class="card-bg" src="ai_prompting.jpg" alt="">
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <span class="card-tier">Advanced</span>
+          <h2 class="card-title">AI Prompting</h2>
+          <p class="card-tagline">Prompt design, LLM use in healthcare, evaluating outputs</p>
+          <p class="card-skill">Prompt design, problem framing, AI workflow integration.</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="ai-progress-fill"></div>
+          </div>
+          <span class="progress-label" id="ai-progress-label">Progress: 0%</span>
+        </div>
+      </div>
+      </a>
+      <br>
+
+  <a href="" data-tier="advanced">
+      <div class="comp-card">
+        <img class="card-bg" src="develop_app.png" alt="">
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <span class="card-tier">Advanced</span>
+          <h2 class="card-title">Develop an App</h2>
+          <p class="card-tagline">Card tagline here.</p>
+          <p class="card-skill"></p>
+          <div class="progress-track">
+            <div class="progress-fill" id="dp-progress-fill"></div>
+          </div>
+          <span class="progress-label" id="dp-progress-label">Progress: 0%</span>
+        </div>
+      </div>
+      </a>
+      <br>
+      
+  </main>
+
+<!-- The JS — reads both scores and updates both bars -->
+<!-- Fix later to reflect applied competencies -->
+
+  <script src="progress.js"></script>
+  <script>
+    const ai = ELITE_HI_PROGRESS.per_competency["ai_prompting"];
+    document.getElementById("ai-progress-fill").style.width = ai.percent + "%";
+    document.getElementById("ai-progress-label").textContent = "Progress: " + ai.percent + "%";
+    
+    const pd = ELITE_HI_PROGRESS.per_competency["process_development"];
+    document.getElementById("dp-progress-fill").style.width = dp.percent + "%";
+    document.getElementById("dp-progress-label").textContent = "Progress: " + dp.percent + "%";
+  </script>
+
+  <!-- Tier gating: after progress.js -->
+<script src="gating.js"></script>
+<script>
+  applyTierGate("applied", "advanced");
+</script>
+
+</body>
+</html>
