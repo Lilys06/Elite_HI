@@ -37,12 +37,12 @@
         <div class="card-content">
           <span class="card-tier">Advanced</span>
           <h2 class="card-title">Develop an App</h2>
-          <p class="card-tagline">Card tagline here.</p>
-          <p class="card-skill"></p>
+          <p class="card-tagline">Think like a healthcare app developer applying strategic problem solving and certain technology applications.</p>
+          <p class="card-skill">Strategic problem solving, FHIR interoperability, security and PHI review</p>
           <div class="progress-track">
-            <div class="progress-fill" id="dp-progress-fill"></div>
+            <div class="progress-fill" id="daa-progress-fill"></div>
           </div>
-          <span class="progress-label" id="dp-progress-label">Progress: 0%</span>
+          <span class="progress-label" id="daa-progress-label">Progress: 0%</span>
         </div>
       </div>
       </a>
@@ -59,10 +59,10 @@
     document.getElementById("ai-progress-fill").style.width = ai.percent + "%";
     document.getElementById("ai-progress-label").textContent = "Progress: " + ai.percent + "%";
     
-    const pd = ELITE_HI_PROGRESS.per_competency["process_development"];
-    document.getElementById("dp-progress-fill").style.width = dp.percent + "%";
-    document.getElementById("dp-progress-label").textContent = "Progress: " + dp.percent + "%";
-  </script>
+    const daa = ELITE_HI_PROGRESS.per_competency["develop_an_app"];
+    document.getElementById("daa-progress-fill").style.width = daa.percent + "%";
+    document.getElementById("daa-progress-label").textContent = "Progress:" + daa.percent + "%";
+    </script>
 
   <!-- Tier gating: after progress.js -->
 <script src="gating.js"></script>

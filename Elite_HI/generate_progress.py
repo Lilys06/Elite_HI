@@ -26,18 +26,20 @@ def main():
         "tiers_unlocked": gating,
     }
 
-    # File 1: plain JSON — handy for reading by hand or a future fetch().
+    # File 1: plain JSON. Handy for reading by hand or a future fetch().
     with open(OUTPUT_JSON, "w") as f:
         json.dump(data, f, indent=2)
 
-    # File 2: the same data as a JS variable. WHY both files exist:
+    # File 2: the same data as a JS variable. Both files exist:
     # browsers block fetch() on pages opened by double-click (file://),
     # but a <script src="progress.js"> always works. The HTML gets the numbers either way.
-    
+
     with open(OUTPUT_JS, "w") as f:
         f.write("const ELITE_HI_PROGRESS = ")
         json.dump(data, f, indent=2)
         f.write(";\n")
+        f.write("window.ELITE_HI_PROGRESS = ELITE_HI_PROGRESS;\n")
+
 
     print(f"Done — overall: {data['overall']['percent']}%")
 

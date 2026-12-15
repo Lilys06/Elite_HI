@@ -1,0 +1,250 @@
+/* develop_an_app.css — Develop an App page styles.
+   The challenge frame mirrors clinical_info.css on purpose — both pages
+   share the Elite HI design language, so the values match CI's exactly.
+   The hero, the matching board, and the code-review styles are unique
+   to this page. */
+
+/* ---------- Hero (card_background) ---------- */
+
+.daa-hero {
+  background-image: linear-gradient(rgba(10, 18, 38, 0.55), rgba(10, 18, 38, 0.75)),
+                        url("develop_app.PNG"); 
+  color: #ffffff;
+  padding: 28px 24px;
+  border-radius: 14px;
+}
+
+.daa-hero .tier-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.daa-hero h1 { margin: 0 0 4px; }
+
+.daa-hero .tagline { margin: 0; opacity: 0.85; }
+
+/* ---------- Challenge frame (shared with clinical_info.css) ---------- */
+
+.challenge {
+  background: #fff;
+  border-radius: var(--card-radius, 16px);
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 720px;
+  box-shadow: 0 2px 8px rgba(15, 20, 28, 0.08);
+  color: #1c2430;
+}
+
+.challenge h2 { margin: 0 0 4px; }
+
+.challenge h3 { margin: 18px 0 8px; font-size: 1rem; }
+
+.challenge-type {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b6675;
+  margin: 0 0 12px;
+}
+
+.instructions { font-size: 0.95rem; margin: 0 0 16px; }
+
+.back-link {
+  display: inline-block;
+  margin: 16px 24px 0;
+  font-size: 0.9rem;
+  color: #2e5f8a;
+  text-decoration: none;
+}
+
+/* ---------- Matching board: actions left, stages right ---------- */
+
+.match-board {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.match-pool {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+}
+
+.drag-item {
+  background: #f6f8fa;
+  border: 1px solid #c9d1d9;
+  border-left: 4px solid #2e5f8a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  cursor: grab;
+}
+
+.drag-item:active { cursor: grabbing; }
+
+.drag-item.correct { border-color: #2e7d6f; background: #eef7f4; }
+.drag-item.incorrect { border-color: #b3564d; background: #faf0ef; }
+
+.match-zones {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* thin grey border so every drop target reads clearly */
+.drop-zone {
+  border: 1px solid #c9d1d9;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 72px;
+  background: #fbfcfd;
+}
+
+.drop-zone h3 {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5b6675;
+}
+
+.drop-zone .drag-item { font-size: 0.85rem; }
+
+/* ---------- Dropdowns (Data Mining / Process Development style) ---------- */
+
+.alert-scenario {
+  padding: 12px 0;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.alert-scenario p { margin: 0 0 8px; font-size: 0.95rem; }
+
+.alert-scenario select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #c9d1d9;
+  font-size: 0.9rem;
+  min-width: 180px;
+}
+
+.alert-scenario.correct select { border-color: #2e7d6f; background: #eef7f4; }
+.alert-scenario.incorrect select { border-color: #b3564d; background: #faf0ef; }
+
+/* ---------- Code answer + snippet ---------- */
+
+.sql-answer {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #c9d1d9;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.code-snippet {
+  background: #0f2027;
+  color: #e8eef2;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.85rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ---------- Self-assessment rubric ---------- */
+
+.self-assess-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.self-assess-row select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #c9d1d9;
+  font-size: 0.9rem;
+  min-width: 120px;
+}
+
+/* ---------- Risk blocks ---------- */
+
+.risk-block {
+  padding: 12px 0;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.risk-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 0 0 6px;
+}
+
+.bonus-block {
+  background: #f6f8fa;
+  border-radius: 10px;
+  padding: 12px;
+  border-bottom: none;
+}
+
+/* ---------- Buttons / results ---------- */
+
+.grade-btn, .retry-btn {
+  margin-top: 16px;
+  margin-right: 8px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--progress-color, #2e7d6f);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.retry-btn { background: #5b6675; }
+
+.result { margin-top: 12px; font-weight: 600; }
+
+.review-note {
+  font-size: 0.85rem;
+  color: #5b6675;
+  margin: 8px 0 0;
+}
+
+/* ---------- Progress bar (shared pattern) ---------- */
+
+.progress-area { max-width: 720px; margin: 8px auto 40px; padding: 0 24px; }
+
+.progress-track {
+  background: #d9d9d9;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--progress-color);
+  height: 100%;
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}

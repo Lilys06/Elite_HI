@@ -69,3 +69,17 @@ main {
   font-weight: 600;
   color: var(--muted);
 }
+
+/* Dashboard nav link */
+
+.nav-dashboard-link {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--progress-color, #2e7d6f);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+

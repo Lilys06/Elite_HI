@@ -1,0 +1,135 @@
+/* dashboard.css — Dashboard page styles.
+   Per-page CSS pattern: the hero reuses the navy-teal gradient family,
+   the badge styles are unique to this page. The :root variable is
+   defined here so the fill color can never go invisible. */
+
+:root {
+  --progress-color: #2e7d6f;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 16px 24px 0;
+  font-size: 0.9rem;
+  color: #2e5f8a;
+  text-decoration: none;
+}
+
+/* ---------- Hero: overall progress ---------- */
+
+.dash-hero {
+  background: linear-gradient(135deg, #0f2027 0%, #1b3a4b 55%, #2c5364 100%);
+  color: #ffffff;
+  padding: 32px 24px;
+  border-radius: 14px;
+  max-width: 900px;
+  margin: 16px auto 24px;
+  text-align: center;
+}
+
+.dash-hero .tier-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.dash-hero h1 { margin: 0 0 8px; }
+
+.overall-pct {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.overall-label {
+  margin: 4px 0 0;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+/* ---------- Badge grid ---------- */
+
+.badge-grid {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+
+.badge-card { text-align: center; }
+
+.badge-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--progress-color);
+  margin: 0 auto 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 20, 28, 0.08);
+}
+
+/* placeholder slot for the custom badge images */
+
+.badge-icon {
+    width: 105px;
+    height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+    overflow: visible;
+}
+
+.badge-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.badge-pct {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1c2430;
+}
+
+.badge-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+  color: #1c2430;
+}
+
+.badge-tier {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5b6675;
+  margin: 2px 0 0;
+}
+
+/* mastered treatment: gold ring, earned at 100% */
+.badge-card.mastered .badge-circle {
+  border-color: #c9a227;
+  background: #fffaf0;
+}
+
+.badge-card.mastered .badge-pct { color: #8a6d1a; }
+
+.badge-card.mastered .badge-name::after {
+  content: " · Mastered";
+  color: #c9a227;
+  font-weight: 700;
+}

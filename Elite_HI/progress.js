@@ -1,18 +1,18 @@
 const ELITE_HI_PROGRESS = {
-  "generated_at": "2026-12-05T10:11:09",
+  "generated_at": "2026-12-12T23:00:23",
   "student_id": 1,
   "per_competency": {
     "clinical_informatics": {
-      "percent": 93,
-      "label": "In progress"
+      "percent": 100,
+      "label": "Mastered"
     },
     "health_standards": {
-      "percent": 90,
-      "label": "In progress"
+      "percent": 100,
+      "label": "Mastered"
     },
     "data_mining": {
-      "percent": 92,
-      "label": "In progress"
+      "percent": 100,
+      "label": "Mastered"
     },
     "process_development": {
       "percent": 93,
@@ -23,17 +23,18 @@ const ELITE_HI_PROGRESS = {
       "label": "In progress"
     },
     "develop_an_app": {
-      "percent": 0,
-      "label": "Not started"
+      "percent": 93,
+      "label": "In progress"
     }
   },
   "overall": {
-    "percent": 77,
+    "percent": 96,
     "label": "In progress"
   },
   "tiers_unlocked": {
     "core": true,
-    "applied": false,
+    "applied": true,
     "advanced": false
   }
 };
+window.ELITE_HI_PROGRESS = ELITE_HI_PROGRESS;

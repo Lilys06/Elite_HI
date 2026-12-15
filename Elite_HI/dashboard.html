@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Elite HI</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <a class="back-link" href="index.html">← Back to home</a>
+
+  <!-- hero: overall progress -->
+  <div class="dash-hero">
+    <span class="tier-label">ELITE HI</span>
+    <h1>Your Progress</h1>
+    <p class="overall-pct" id="overall-pct">—%</p>
+    <p class="overall-label" id="overall-label"></p>
+  </div>
+
+  <!-- badge grid: one badge per playable competency -->
+  <section class="badge-grid" id="badge-grid">
+
+    <div class="badge-card" data-key="clinical_informatics">
+      <div class="badge-circle">
+        <div class="badge-icon"><img src="clinical_badge.jpeg", alt=""></div>
+        <p class="badge-pct">0%</p>
+      </div>
+      <p class="badge-name">Clinical Informatics</p>
+      <p class="badge-tier">Core</p>
+    </div>
+
+    <div class="badge-card" data-key="health_standards">
+      <div class="badge-circle">
+        <div class="badge-icon"><img src="hs_badge.png", alt=""></div>
+        <p class="badge-pct">0%</p>
+      </div>
+      <p class="badge-name">Health Standards & Vocabulary</p>
+      <p class="badge-tier">Core</p>
+    </div>
+
+    <div class="badge-card" data-key="data_mining">
+      <div class="badge-circle">
+        <div class="badge-icon"><img src="dm_badge.jpeg", alt=""></div>
+        <p class="badge-pct">0%</p>
+      </div>
+      <p class="badge-name">Data Mining</p>
+      <p class="badge-tier">Applied</p>
+    </div>
+
+    <div class="badge-card" data-key="process_development">
+      <div class="badge-circle">
+        <div class="badge-icon"><img src="pd_badge.jpeg", alt=""></div>
+        <p class="badge-pct">0%</p>
+      </div>
+      <p class="badge-name">Process Development</p>
+      <p class="badge-tier">Applied</p>
+    </div>
+
+    <div class="badge-card" data-key="ai_prompting">
+      <div class="badge-circle">
+        <div class="badge-icon"><img src="ai_badge.jpeg", alt=""></div>
+        <p class="badge-pct">0%</p>
+      </div>
+      <p class="badge-name">AI Prompting</p>
+      <p class="badge-tier">Advanced</p>
+    </div>
+
+    <div class="badge-card" data-key="develop_an_app">
+      <div class="badge-circle">
+        <div class="badge-icon"><img src="develop_app_badge.jpeg", alt=""></div>
+        <p class="badge-pct">0%</p>
+      </div>
+      <p class="badge-name">Develop an App</p>
+      <p class="badge-tier">Advanced</p>
+    </div>
+
+  </section>
+
+  <script src="progress.js"></script>
+  <script>
+
+    // ---- dashboard wiring (same progress.js data every page loads) ----
+    const data = window.ELITE_HI_PROGRESS || {};
+
+    const overall = data.overall ;
+    if (overall) {
+      document.getElementById('overall-pct').textContent = overall.percent + '%';
+      if (overall.label) {
+        document.getElementById('overall-label').textContent = overall.label;
+      }
+    }
+
+    // badges: fill each percent, add the mastered treatment at 100
+    document.querySelectorAll('.badge-card').forEach(card => {
+      const entry = data.per_competency[card.dataset.key];
+      const pct = entry ? entry.percent : 0;
+      card.querySelector('.badge-pct').textContent = pct + '%';
+      if (pct >= 100) card.classList.add('mastered');
+    });
+  </script>
+</body>
+</html>

@@ -200,6 +200,7 @@ def check_gating(student_id, db_path="elite_hi.db"):
     """Which tiers can this student enter right now?
     Core is always open. Applied needs every Core competency at the
     threshold; Advanced needs Core AND Applied there."""
+    
     progress = compute_progress(student_id, db_path)["per_competency"]
     unlocked = {"core": True}
     for tier_id, rules in GATING_RULES.items():

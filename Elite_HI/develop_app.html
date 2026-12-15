@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,88 +10,152 @@
 </head>
 <body>
 
-  <!-- numbered slide navigation, right edge -->
-  <nav class="slide-nav" aria-label="Page slides">
-    <a href="#slide-1" class="slide-nav-link">1</a>
-    <a href="#slide-2" class="slide-nav-link">2</a>
-    <a href="#slide-3" class="slide-nav-link">3</a>
-    <a href="#slide-4" class="slide-nav-link">4</a>
-  </nav>
-
   <a class="back-link" href="advanced.html">← Back to tiers</a>
 
-  <!-- Slide 1 — role assignment -->
-  <section class="slide" id="slide-1">
-    <div class="daa-hero">
-      <span class="tier-label">ADVANCED</span>
-      <h1>Develop an App</h1>
-      <p class="tagline">Build and demo a small health app prototype.</p>
-    </div>
-    <div class="challenge">
-      <p class="challenge-type">Your role</p>
-      <h2>You are an app developer for NovaCare Health Partners</h2>
-      <p class="instructions">NovaCare Health Partners is a multi-site outpatient network. Leadership has set one organizational goal: reduce missed follow-up appointments. Your goal as the app developer: build an app that helps patients schedule and remember their follow-up visits.</p>
-      <p class="instructions">The slides run in order. Slide 2 is your first challenge: place each project action at the stage where it belongs.</p>
-    </div>
-  </section>
+  <div class="daa-hero">
+    <span class="tier-label">ADVANCED</span>
+    <h1>Develop an App</h1>
+    <p class="card-skill">Strategic problem solving, FHIR interoperability, security and PHI review</p>
+  </div>
 
-  <!-- Slide 2 — Challenge 1: drag-and-drop matching -->
-  <section class="slide" id="slide-2">
-    <div class="challenge">
-      <p class="challenge-type">Challenge 1 · Auto-graded</p>
-      <h2>First Steps: Match Each Action to Its Stage</h2>
-      <p class="instructions">A real app project moves through stages, and the order matters. Drag each action from the left onto the stage box it belongs to. When every action is placed, submit to see your score.</p>
+  <!-- ================= Challenge 1 ================= -->
+  <section class="challenge" id="challenge-1">
+    <p class="challenge-type">Challenge 1 · Auto-graded</p>
+    <h2>First Steps: Match Each Action to Its Stage</h2>
+    <p class="instructions">You are an app developer for NovaCare Health Partners, a multi-site outpatient network. Leadership has set one organizational goal: reduce missed follow-up appointments. Your goal: develop an app that helps patients schedule and remember their follow-up visits.</p>
+    <p class="instructions">A real app project moves through stages, and the order matters. Drag each action from the left onto the stage box where it belongs. When every action is placed, submit to see your score.</p>
 
-      <div class="match-board">
-        <div class="match-pool" id="match-pool">
-          <div class="drag-item" draggable="true" data-id="3">Write user stories for the key features</div>
-          <div class="drag-item" draggable="true" data-id="7">Roll the app out to all clinic locations</div>
-          <div class="drag-item" draggable="true" data-id="1">Meet with clinic operations to learn the current scheduling workflow</div>
-          <div class="drag-item" draggable="true" data-id="5">Build the appointment reminder feature</div>
-          <div class="drag-item" draggable="true" data-id="2">Survey patients about how they want appointment reminders</div>
-          <div class="drag-item" draggable="true" data-id="8">Track missed-appointment rates after launch</div>
-          <div class="drag-item" draggable="true" data-id="4">Sketch wireframes of the main screens</div>
-          <div class="drag-item" draggable="true" data-id="6">Test the app with a few clinic staff</div>
-        </div>
-        <div class="match-zones">
-          <div class="drop-zone" data-category="understand">
-            <h3>Understand the problem</h3>
-          </div>
-          <div class="drop-zone" data-category="design">
-            <h3>Design the solution</h3>
-          </div>
-          <div class="drop-zone" data-category="build">
-            <h3>Build & test</h3>
-          </div>
-          <div class="drop-zone" data-category="launch">
-            <h3>Launch & evaluate</h3>
-          </div>
-        </div>
+    <div class="match-board">
+      <div class="match-pool" id="match-pool">
+        <div class="drag-item" draggable="true" data-id="9">Build the core appointment reminder feature with solid authentication</div>
+        <div class="drag-item" draggable="true" data-id="4">Plan encryption and access controls before writing any code</div>
+        <div class="drag-item" draggable="true" data-id="11">Track missed-appointment rates after launch</div>
+        <div class="drag-item" draggable="true" data-id="1">Meet with clinic operations to learn the current scheduling workflow</div>
+        <div class="drag-item" draggable="true" data-id="7">Sketch wireframes of the main screens with clear hierarchy and plain language</div>
+        <div class="drag-item" draggable="true" data-id="2">Survey patients about how they want appointment reminders</div>
+        <div class="drag-item" draggable="true" data-id="12">Set up ongoing security monitoring and plan for regulatory updates</div>
+        <div class="drag-item" draggable="true" data-id="5">Decide which EHR system is the source of truth for appointment data</div>
+        <div class="drag-item" draggable="true" data-id="10">Test the app with a few clinic staff and check edge cases like dropped connections</div>
+        <div class="drag-item" draggable="true" data-id="3">Identify what patient data the app will store and ensure it meets HIPAA requirements</div>
+        <div class="drag-item" draggable="true" data-id="8">Ensure the interface supports screen readers and high contrast from the start</div>
+        <div class="drag-item" draggable="true" data-id="6">Check whether the clinic's EHR supports FHIR or HL7 for data exchange</div>
       </div>
-
-      <button class="grade-btn" id="grade-btn">Submit</button>
-      <button class="retry-btn" id="retry-btn" hidden>Try again</button>
-      <p class="result" id="match-result"></p>
-      <p class="review-note" id="match-review"></p>
+      <div class="match-zones">
+        <div class="drop-zone" data-category="define"><h3>1 · Define the exact problem, user, and risk level</h3></div>
+        <div class="drop-zone" data-category="compliance"><h3>2 · Compliance and security</h3></div>
+        <div class="drop-zone" data-category="interop"><h3>3 · Plan for interoperability and data reality</h3></div>
+        <div class="drop-zone" data-category="design"><h3>4 · Design for clarity, empathy, and accessibility</h3></div>
+        <div class="drop-zone" data-category="mvp"><h3>5 · Scope a focused MVP and test thoroughly</h3></div>
+        <div class="drop-zone" data-category="launch"><h3>6 · Beyond launch</h3></div>
+      </div>
     </div>
+
+    <button class="grade-btn" id="grade-btn">Submit</button>
+    <button class="retry-btn" id="retry-btn" hidden>Try again</button>
+    <p class="result" id="match-result"></p>
+    <p class="review-note" id="match-review"></p>
   </section>
 
-  <!-- Slide 3 — Challenge 2 placeholder -->
-  <section class="slide" id="slide-3">
-    <div class="challenge">
-      <p class="challenge-type">Challenge 2 · Reserved</p>
-      <h2>Coming later</h2>
-      <p class="instructions">This spot is reserved for the next technical challenge. Nothing is built here yet.</p>
+  <!-- ================= Challenge 2 ================= -->
+  <section class="challenge" id="challenge-2">
+    <p class="challenge-type">Challenge 2 · Auto-graded + rubric-scored</p>
+    <h2>Pull the Data: FHIR Resources and the Query</h2>
+    <p class="instructions">NovaCare's reminder app needs to pull upcoming appointments from the EHR, and the EHR exposes a FHIR R4 API. Part A picks the right resources. Part B writes the query for real.</p>
+
+    <h3>Part A — Pick your resources</h3>
+    <p class="instructions">For each need, pick the FHIR resource you would use.</p>
+
+    <div class="alert-scenario">
+      <p>1. Where do you get the list of upcoming appointments to remind?</p>
+      <select id="fhir-q1">
+        <option value="">Choose a resource…</option>
+        <option>/Appointment</option><option>/Patient</option><option>/Slot</option><option>/Communication</option>
+        <option>/Encounter</option><option>/Observation</option><option>/Practitioner</option><option>/Schedule</option>
+      </select>
     </div>
+    <div class="alert-scenario">
+      <p>2. Where do you find the patient's name and phone number for the reminder?</p>
+      <select id="fhir-q2">
+        <option value="">Choose a resource…</option>
+        <option>/Appointment</option><option>/Patient</option><option>/Slot</option><option>/Communication</option>
+        <option>/Encounter</option><option>/Observation</option><option>/Practitioner</option><option>/Schedule</option>
+      </select>
+    </div>
+    <div class="alert-scenario">
+      <p>3. A patient wants to reschedule — where do you check open times?</p>
+      <select id="fhir-q3">
+        <option value="">Choose a resource…</option>
+        <option>/Appointment</option><option>/Patient</option><option>/Slot</option><option>/Communication</option>
+        <option>/Encounter</option><option>/Observation</option><option>/Practitioner</option><option>/Schedule</option>
+      </select>
+    </div>
+    <div class="alert-scenario">
+      <p>4. Which resource records the reminder message that was sent?</p>
+      <select id="fhir-q4">
+        <option value="">Choose a resource…</option>
+        <option>/Appointment</option><option>/Patient</option><option>/Slot</option><option>/Communication</option>
+        <option>/Encounter</option><option>/Observation</option><option>/Practitioner</option><option>/Schedule</option>
+      </select>
+    </div>
+
+    <button class="grade-btn" id="fhir-grade-btn">Submit Part A</button>
+    <p class="result" id="fhir-result"></p>
+    <p class="review-note" id="fhir-review"></p>
+
+    <h3>Part B — Write the query</h3>
+    <p class="instructions">Now pull the data for real. Pick one path: the FHIR search URL for upcoming booked appointments (include the patient info), or a SQL query against the mock appointments table (appointment_id, patient_name, phone, mrn, appointment_date, status, patient_active) — upcoming only, booked only, active patients only, ordered by appointment date.</p>
+    <textarea class="sql-answer" id="query-answer" placeholder="GET /Appointment?date=ge2026-12-05&status=booked…   or   SELECT appointment_id, patient_name, phone …"></textarea>
+    <div class="self-assess-row"><span>Correct source (resource or table)</span><select class="rubric-select"><option value="0">Not yet</option><option value="1">Getting there</option><option value="2">Got it</option></select></div>
+    <div class="self-assess-row"><span>Upcoming-only date filter</span><select class="rubric-select"><option value="0">Not yet</option><option value="1">Getting there</option><option value="2">Got it</option></select></div>
+    <div class="self-assess-row"><span>Status and active-patient filters</span><select class="rubric-select"><option value="0">Not yet</option><option value="1">Getting there</option><option value="2">Got it</option></select></div>
+    <div class="self-assess-row"><span>Sensible ordering, readable structure</span><select class="rubric-select"><option value="0">Not yet</option><option value="1">Getting there</option><option value="2">Got it</option></select></div>
+    <button class="grade-btn" id="query-grade-btn">Submit Part B</button>
+    <p class="result" id="query-result"></p>
+    <p class="review-note" id="query-review"></p>
   </section>
 
-  <!-- Slide 4 — Challenge 3 placeholder -->
-  <section class="slide" id="slide-4">
-    <div class="challenge">
-      <p class="challenge-type">Challenge 3 · Reserved</p>
-      <h2>Coming later</h2>
-      <p class="instructions">This spot is reserved for the final technical challenge. Nothing is built here yet.</p>
+  <!-- ================= Challenge 3 ================= -->
+  <section class="challenge" id="challenge-3">
+    <p class="challenge-type">Challenge 3 · Rubric-scored</p>
+    <h2>Code Review: Find the PHI Leaks</h2>
+    <p class="instructions">A contractor wrote the first version of the reminder service. Review it before it touches real patients. The file hides three PHI exposure risks — for each one you catch, name the risk, say why it matters, and write the fix. There is also one bonus weakness if you spot something deeper.</p>
+
+    <pre class="code-snippet"># reminder_service.py — NovaCare reminder app, v1 by contractor
+API_KEY = "sk-live-9f2c88ab41d7e6"  # notification gateway key
+
+def send_reminders(patient_rows):
+    for row in patient_rows:
+        msg = f"Reminder: {row['name']}, appointment on {row['appt_date']}."
+        print(f"DEBUG sending to {row['name']} <{row['phone']}>: {msg}")
+        with open("sent_log.txt", "a") as f:
+            f.write(f"{row['name']} | {row['mrn']} | {row['phone']} | {msg}\\n")
+        gateway.send(row['phone'], msg, key=API_KEY)</pre>
+
+    <div class="risk-block">
+      <p class="risk-label">Risk 1</p>
+      <textarea class="sql-answer" placeholder="Name the risk, why it matters, and your fix…"></textarea>
+      <div class="self-assess-row"><span>How solid is this catch?</span><select class="rubric-select"><option value="0">Not yet</option><option value="1">Partially</option><option value="2">Got it</option></select></div>
     </div>
+    <div class="risk-block">
+      <p class="risk-label">Risk 2</p>
+      <textarea class="sql-answer" placeholder="Name the risk, why it matters, and your fix…"></textarea>
+      <div class="self-assess-row"><span>How solid is this catch?</span><select class="rubric-select"><option value="0">Not yet</option><option value="1">Partially</option><option value="2">Got it</option></select></div>
+    </div>
+    <div class="risk-block">
+      <p class="risk-label">Risk 3</p>
+      <textarea class="sql-answer" placeholder="Name the risk, why it matters, and your fix…"></textarea>
+      <div class="self-assess-row"><span>How solid is this catch?</span><select class="rubric-select"><option value="0">Not yet</option><option value="1">Partially</option><option value="2">Got it</option></select></div>
+    </div>
+    <div class="risk-block bonus-block">
+      <p class="risk-label">Bonus risk (optional)</p>
+      <p class="review-note">Spotted something deeper? Name it here. This one is a stretch catch, not a required one.</p>
+      <textarea class="sql-answer" placeholder="The bonus risk, why it matters, and your fix…"></textarea>
+      <div class="self-assess-row"><span>How solid is this catch?</span><select class="rubric-select"><option value="0">Not yet</option><option value="1">Partially</option><option value="2">Got it</option></select></div>
+    </div>
+
+    <button class="grade-btn" id="review-grade-btn">Submit Code Review</button>
+    <p class="result" id="review-result"></p>
+    <p class="review-note" id="review-review"></p>
   </section>
 
   <!-- progress bar -->
@@ -103,19 +165,19 @@
     </div>
     <p class="progress-label" id="daa-progress-label">Progress: 0%</p>
   </div>
-
-  <script src="progress.js"></script>
+  
   <script>
     // ---- Challenge 1: drag-and-drop matching ----
     const ANSWER_KEY = {
-      1: 'understand', 2: 'understand',
-      3: 'design',     4: 'design',
-      5: 'build',      6: 'build',
-      7: 'launch',     8: 'launch'
+      1: 'define', 2: 'define',
+      3: 'compliance', 4: 'compliance',
+      5: 'interop', 6: 'interop',
+      7: 'design', 8: 'design',
+      9: 'mvp', 10: 'mvp',
+      11: 'launch', 12: 'launch'
     };
 
     const pool = document.getElementById('match-pool');
-    const zones = Array.from(document.querySelectorAll('.drop-zone'));
     const gradeBtn = document.getElementById('grade-btn');
     const retryBtn = document.getElementById('retry-btn');
     const resultEl = document.getElementById('match-result');
@@ -128,7 +190,7 @@
     });
 
     // the pool and every zone accept drops, so items can be moved back out
-    [pool, ...zones].forEach(target => {
+    [pool, ...document.querySelectorAll('.drop-zone')].forEach(target => {
       target.addEventListener('dragover', e => e.preventDefault());
       target.addEventListener('drop', e => {
         e.preventDefault();
@@ -151,10 +213,10 @@
           item.classList.add('incorrect');
         }
       });
-      const pct = Math.round((correct / 8) * 100);
-      resultEl.textContent = 'You matched ' + correct + ' of 8 actions correctly — ' + pct + '%';
-      reviewEl.textContent = correct === 8
-        ? 'All eight in the right stage. Requirements and audience research really do come before code.'
+      const pct = Math.round((correct / 12) * 100);
+      resultEl.textContent = 'You matched ' + correct + ' of 12 actions correctly — ' + pct + '%';
+      reviewEl.textContent = correct === 12
+        ? 'All twelve in the right stage. Requirements, compliance, and data reality really do come before code.'
         : 'Green rows are in the right stage. Red ones belong somewhere else — drag them again and resubmit.';
       retryBtn.hidden = false;
     });
@@ -169,12 +231,66 @@
       retryBtn.hidden = true;
     });
 
-    // ---- progress bar wiring (same pattern as the other pages) ----
-    const entry = window.ELITE_PROGRESS && window.ELITE_PROGRESS['develop_an_app'];
-    if (entry) {
-      document.getElementById('daa-progress-fill').style.width = entry.percent + '%';
-      document.getElementById('daa-progress-label').textContent = 'Progress: ' + entry.percent + '%';
-    }
-  </script>
+    // ---- Challenge 2 Part A: FHIR resources ----
+    const FHIR_KEY = {
+      'fhir-q1': '/Appointment',
+      'fhir-q2': '/Patient',
+      'fhir-q3': '/Slot',
+      'fhir-q4': '/Communication'
+    };
+
+    document.getElementById('fhir-grade-btn').addEventListener('click', () => {
+      let correct = 0;
+      Object.keys(FHIR_KEY).forEach(id => {
+        const sel = document.getElementById(id);
+        const row = sel.closest('.alert-scenario');
+        row.classList.remove('correct', 'incorrect');
+        if (sel.value === FHIR_KEY[id]) { row.classList.add('correct'); correct++; }
+        else { row.classList.add('incorrect'); }
+      });
+      document.getElementById('fhir-result').textContent =
+        'Part A: ' + correct + ' of 4 resources correct — ' + Math.round((correct / 4) * 100) + '%';
+      document.getElementById('fhir-review').textContent =
+        'Why the others miss: /Observation is clinical results, not scheduling; /Encounter is the visit record after it happens; /Practitioner is the provider; /Schedule is the booking template behind the slots, one layer deeper than the app needs.';
+    });
+
+    // ---- Challenge 2 Part B: the query, rubric-scored ----
+    document.getElementById('query-grade-btn').addEventListener('click', () => {
+      const text = document.getElementById('query-answer').value.trim();
+      const result = document.getElementById('query-result');
+      const note = document.getElementById('query-review');
+      if (!text) {
+        result.textContent = 'Write your query first — the rubric scores the query plus your self-check.';
+        note.textContent = '';
+        return;
+      }
+      const picks = Array.from(document.querySelectorAll('#challenge-2 .rubric-select')).map(s => Number(s.value));
+      const total = picks.reduce((a, b) => a + b, 0);
+      result.textContent = 'Part B rubric self-score: ' + total + ' / ' + (picks.length * 2);
+      note.textContent = 'Check yourself against the target — FHIR path: GET /Appointment?date=ge{today}&status=booked&_include=Appointment:patient · SQL path: SELECT appointment_id, patient_name, phone FROM appointments WHERE appointment_date >= date("now") AND status = "booked" AND patient_active = 1 ORDER BY appointment_date;';
+    });
+
+    // ---- Challenge 3: code review, rubric-scored ----
+    document.getElementById('review-grade-btn').addEventListener('click', () => {
+      const picks = Array.from(document.querySelectorAll('#challenge-3 .rubric-select')).map(s => Number(s.value));
+      const core = picks.slice(0, 3).reduce((a, b) => a + b, 0);
+      const bonus = picks[3] || 0;
+      document.getElementById('review-result').textContent =
+        'Code review rubric self-score: ' + core + ' / 6' + (picks.length > 3 && bonus > 0 ? ' (bonus catch: ' + bonus + ' / 2)' : '');
+      document.getElementById('review-review').textContent =
+        'The three planted risks: 1) the API key is hardcoded in source — it belongs in an environment variable; 2) the DEBUG line prints patient names and phones to the console; 3) sent_log.txt stores name, MRN, and phone unencrypted. The bonus catch: send_reminders has no access control — anything that imports it can send.';
+    });
+
+    </script>
+
+     <!-- Progress wiring: reads the generated file. -->
+
+    <script src="progress.js"></script>
+    <script>
+    const daa = ELITE_HI_PROGRESS.per_competency["develop_an_app"];
+    document.getElementById("daa-progress-fill").style.width = daa.percent + "%";
+    document.getElementById("daa-progress-label").textContent = "Progress:" + daa.percent + "%";
+    </script>
+
 </body>
 </html>

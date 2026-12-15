@@ -1,0 +1,2 @@
+from elite_hi import check_gating
+print(check_gating(1))

@@ -24,10 +24,8 @@ function isTierComplete(tier, progress) {
   });
 }
 
-// applyTierGate("core", "applied") locks every element with
-// data-tier="applied" until both Core competencies show 100%.
-// Runs once on page load. Missing progress data counts as locked,
-// so a failed progress.js load never leaves a tier open.
+// applyTierGate("core", "applied") locks every element with data-tier="applied" until both Core competencies show 100%.
+// Runs once on page load.
 
 function applyTierGate(prerequisiteTier, cardTier) {
   const unlocked = isTierComplete(prerequisiteTier, window.ELITE_HI_PROGRESS);
