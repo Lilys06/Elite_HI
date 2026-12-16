@@ -8,7 +8,7 @@ import elite_hi  # Built custom Elite_HI module. Reuse its functions
 
 # --- Settings ---
 DB_PATH = "Elite_HI.db"
-STUDENT_ID = 1  # the test student 
+STUDENT_ID = 1  
 OUTPUT_JSON = "progress.json"
 OUTPUT_JS = "progress.js"
 

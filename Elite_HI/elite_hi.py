@@ -7,7 +7,7 @@ GATING_RULES = {
 }
 
 def get_categories():
-    # Tier metadata only, no challenge data lives here.
+    # Tier metadata only. No challenge data.
     return [
         {"id": "core", "title": "Core", "tier": 1, "tagline": "Fundamental skills for all learners."},
         {"id": "applied",  "title": "Applied", "tier": 2, "tagline": "Practical application of core skills."},
@@ -18,6 +18,7 @@ def get_competencies():
     """The six playable competencies, each with its challenges.
     A challenge's id is built as f'{competency_id}_{index}' so it
     matches the challenge_id column in the progress table."""
+
     return [
         {
             "id": "clinical_informatics",
@@ -93,11 +94,8 @@ def score_auto_graded(challenge, submission):
     return correct / len(answer_key) * 100
 
 def score_rubric(challenge, submission):
-    """Grade one rubric-scored challenge: the submission holds the
-    awarded points per criterion, challenge['rubric'] holds the max
-    per criterion. Returns a percentage (0-100).
-    Works with any rubric maxes (5/10, 12/18, whatever) because it
-    normalizes by the total."""
+    """Grade one rubric-scored challenge: the submission holds the awarded points per criterion, challenge['rubric'] holds the max per criterion. 
+    Returns a percentage (0-100). Works with any rubric maxes (5/10, 12/18, whatever) because it normalizes by the total."""
     rubric = challenge["rubric"]
     awarded = sum(submission.get(criterion, 0) for criterion in rubric)
     max_score = sum(rubric.values())
@@ -196,7 +194,7 @@ def _tier_number(tier_id):
     """Map a tier id ('core') to its number (1)."""
     return {c["id"]: c["tier"] for c in get_categories()}[tier_id]
 
-def check_gating(student_id, db_path="elite_hi.db"):
+def check_gating(student_id, db_path="Elite_HI.db"):
     """Which tiers can this student enter right now?
     Core is always open. Applied needs every Core competency at the
     threshold; Advanced needs Core AND Applied there."""

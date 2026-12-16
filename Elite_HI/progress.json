@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T23:00:23",
+  "generated_at": "2026-12-16T14:23:21",
   "student_id": 1,
   "per_competency": {
     "clinical_informatics": {
@@ -15,8 +15,8 @@
       "label": "Mastered"
     },
     "process_development": {
-      "percent": 93,
-      "label": "In progress"
+      "percent": 100,
+      "label": "Mastered"
     },
     "ai_prompting": {
       "percent": 93,
@@ -28,12 +28,12 @@
     }
   },
   "overall": {
-    "percent": 96,
+    "percent": 98,
     "label": "In progress"
   },
   "tiers_unlocked": {
     "core": true,
     "applied": true,
-    "advanced": false
+    "advanced": true
   }
 }

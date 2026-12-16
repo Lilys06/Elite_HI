@@ -1,7 +1,7 @@
 /* ai_prompting.css includes page-specific styles for the AI Prompting page. */
 
 :root {
-  --progress-color: #2e7d6f;   /* one program-wide progress color */
+  --progress-color: #2e7d6f;
 }
 
 .ai-hero {
@@ -158,8 +158,7 @@
 
 /* ---------- AI class names, CI styles (the merge) ----------
    The AI page's HTML uses .sql-answer for its response boxes and
-   .grade-btn for its grading button; these carry the same CI styling
-   so the HTML does not need to change. */
+   .grade-btn for its grading button; these carry the same CI styling so the HTML does not need to change. */
 
 .sql-answer {
   width: 100%;

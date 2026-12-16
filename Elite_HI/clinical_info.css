@@ -1,5 +1,5 @@
 
-    /* Same classes as health_standards.html, plus textarea + rubric styles. */
+    /* Same classes as health_standards.html, plus textarea & rubric styles. */
 
     .challenge {
       background: #fff;
@@ -101,7 +101,7 @@
   .progress-area { max-width: 720px; margin: 8px auto 40px; padding: 0 24px; }
 
   .progress-track {
-  background: #d9d9d9;   /* neutral gray track */
+  background: #d9d9d9;   
   border-radius: 999px;
   height: 10px;
   overflow: hidden;
